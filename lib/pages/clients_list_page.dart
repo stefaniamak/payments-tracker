@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ClientsListPage extends StatelessWidget {
-  static const id = 'clientsListPage';
+  static const id = 'clients';
 
   const ClientsListPage({Key? key}) : super(key: key);
 
