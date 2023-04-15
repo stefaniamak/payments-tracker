@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:payments_tracker/pages/clients_list_page.dart';
 import 'package:payments_tracker/pages/main_scaffold.dart';
+import 'package:payments_tracker/pages/overview_page.dart';
 import 'package:provider/provider.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -21,8 +22,20 @@ GoRouter createRouter() {
         routes: [
           GoRoute(
             path: '/${ClientsListPage.id}',
-            builder: (context, state) {
-              return ClientsListPage();
+            pageBuilder: (context, state) {
+              return MaterialPage(
+                key: state.pageKey,
+                child: const ClientsListPage(),
+              );
+            },
+          ),
+          GoRoute(
+            path: OverviewPage.id,
+            pageBuilder: (context, state) {
+              return MaterialPage(
+                key: state.pageKey,
+                child: const OverviewPage(),
+              );
             },
           ),
         ],
