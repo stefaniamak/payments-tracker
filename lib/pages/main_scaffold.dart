@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:payments_tracker/pages/clients_list_page.dart';
+import 'package:payments_tracker/pages/clients_page.dart';
 import 'package:payments_tracker/pages/overview_page.dart';
 
 class MainScaffold extends StatelessWidget {
@@ -22,7 +22,7 @@ class MainScaffold extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             InkWell(
-              onTap: () => context.go('/${ClientsListPage.id}'),
+              onTap: () => context.go('/${ClientsPage.id}'),
               child: Icon(Icons.accessibility),
             ),
             InkWell(
