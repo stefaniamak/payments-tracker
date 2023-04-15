@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "745423920127",
+    "project_id": "payments-tracher",
+    "storage_bucket": "payments-tracher.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:745423920127:android:e84c4f45892570d77265ca",
+        "android_client_info": {
+          "package_name": "com.stefaniamak.payments_tracker"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "745423920127-v1e0dk4g37nt8pt2pin00fvpu89neulq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDWb7p23BEAUISmSDhL-c8RXk4Y-AbQ8c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "745423920127-v1e0dk4g37nt8pt2pin00fvpu89neulq.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "745423920127-44c0mom0hq8jrpui0spaj32amg8b5d44.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.stefaniamak.paymentsTracker"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
