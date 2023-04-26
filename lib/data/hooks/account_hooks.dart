@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -39,12 +40,12 @@ UseActivateAccountState useLoginState() {
 
     await authService
         .login(emailTextController.text, passwordTextController.text)
-        .onError((error, stackTrace) {
+        .onError((FirebaseAuthException error, stackTrace) {
       error$.value = error;
       isLoading$.value = false;
       log('error: $error');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to log in. Please try again.')),
+        SnackBar(content: Text('Failed to log in. ${error.message}')),
       );
       // authService.logout();
     });
@@ -55,15 +56,13 @@ UseActivateAccountState useLoginState() {
     isLoading$.value = true;
 
     await authService
-        .createAccount('stefaniamakk@gmail.com',
-            '123456') //(emailTextController.text, passwordTextController.text)
-        .onError((error, stackTrace) {
+        .createAccount(emailTextController.text, passwordTextController.text)
+        .onError((FirebaseAuthException error, stackTrace) {
       error$.value = error;
       isLoading$.value = false;
       log('error: $error');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text('Failed to Create account. Please try again.')),
+        SnackBar(content: Text('Failed to Create account. ${error.message}')),
       );
     });
     isLoading$.value = false;

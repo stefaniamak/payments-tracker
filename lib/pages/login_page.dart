@@ -15,14 +15,24 @@ class LoginPage extends HookWidget {
       body: Column(
         children: [
           Text('login page'),
-          TextField(),
-          TextField(),
+          TextField(
+            controller: activateAccountState.emailTextController,
+          ),
+          TextField(
+            controller: activateAccountState.passwordTextController,
+          ),
+          InkWell(
+            onTap: () {
+              activateAccountState.login();
+            },
+            child: Container(color: Colors.red, child: Text('login')),
+          ),
           InkWell(
             onTap: () {
               activateAccountState.createAccount();
             },
-            child: Container(color: Colors.red, child: Text('login')),
-          )
+            child: Container(color: Colors.red, child: Text('createAccount')),
+          ),
         ],
       ),
     );
