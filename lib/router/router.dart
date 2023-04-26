@@ -4,6 +4,7 @@ import 'package:payments_tracker/pages/clients_page.dart';
 import 'package:payments_tracker/pages/login_page.dart';
 import 'package:payments_tracker/pages/main_scaffold.dart';
 import 'package:payments_tracker/pages/overview_page.dart';
+import 'package:payments_tracker/pages/settings_page.dart';
 import 'package:provider/provider.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -46,6 +47,15 @@ GoRouter createRouter() {
         pageBuilder: (context, state) {
           return MaterialPage(
             child: const LoginPage(),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/${SettingsPage.id}',
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) {
+          return const MaterialPage(
+            child: SettingsPage(),
           );
         },
       ),
