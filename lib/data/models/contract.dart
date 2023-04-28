@@ -1,6 +1,8 @@
+import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:payments_tracker/data/models/lesson.dart';
+import 'package:payments_tracker/data/models/payment.dart';
 import 'package:payments_tracker/data/models/serializers.dart';
 
 part 'contract.g.dart';
@@ -9,9 +11,8 @@ abstract class Contract implements Built<Contract, ContractBuilder> {
   String? get title;
   String? get id;
   String? get type;
-
-  static CollectionReference get collection =>
-      FirebaseFirestore.instance.collection('users');
+  BuiltList<Lesson> get lessons;
+  BuiltList<Payment> get payments;
 
   Contract._();
   factory Contract([void Function(ContractBuilder) updates]) = _$Contract;
