@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:payments_tracker/data/services/auth_service.dart';
 import 'package:payments_tracker/router/initial_router.dart';
 import 'package:provider/provider.dart';
 
@@ -7,17 +8,15 @@ class PaymentsTrackerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Builder(
-      builder: (BuildContext context) {
-        return InitialRouter();
-      },
-    );
-
     return MultiProvider(
-      providers: [],
-      child: Builder(builder: (BuildContext context) {
-        return InitialRouter();
-      }),
+      providers: [
+        Provider.value(value: AuthService()),
+      ],
+      child: Builder(
+        builder: (BuildContext context) {
+          return const InitialRouter();
+        },
+      ),
     );
   }
 }

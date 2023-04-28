@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:payments_tracker/pages/clients_page.dart';
 import 'package:payments_tracker/pages/overview_page.dart';
+import 'package:payments_tracker/pages/settings_page.dart';
 
 class MainScaffold extends StatelessWidget {
   static const id = 'mainScaffold';
@@ -26,12 +27,36 @@ class MainScaffold extends StatelessWidget {
               child: Icon(Icons.accessibility),
             ),
             InkWell(
-                onTap: () => context.go(OverviewPage.id),
-                child: Icon(Icons.insert_chart_outlined)),
+              onTap: () => context.go(OverviewPage.id),
+              child: Icon(Icons.insert_chart_outlined),
+            ),
           ],
         ),
       ),
-      body: child,
+      body: Column(
+        children: [
+          SizedBox(height: MediaQuery.of(context).padding.top),
+          Container(
+            height: 50,
+            padding: EdgeInsets.symmetric(horizontal: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SizedBox(width: 40),
+                Text('Payments Tracker'),
+                InkWell(
+                  onTap: () => context.push('/${SettingsPage.id}'),
+                  child: SizedBox(
+                    width: 40,
+                    child: Icon(Icons.settings),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(child: child),
+        ],
+      ),
     );
   }
 }
