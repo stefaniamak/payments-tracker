@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:payments_tracker/data/models/client.dart';
 import 'package:payments_tracker/pages/clients_page.dart';
+import 'package:payments_tracker/pages/contracts_list_page.dart';
 import 'package:payments_tracker/pages/login_page.dart';
 import 'package:payments_tracker/pages/main_scaffold.dart';
 import 'package:payments_tracker/pages/overview_page.dart';
@@ -30,6 +32,16 @@ GoRouter createRouter() {
                 child: const ClientsPage(),
               );
             },
+            routes: [
+              GoRoute(
+                path: ContractsListPage.id,
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (context, state) {
+                  Client client = state.extra as Client;
+                  return ContractsListPage(client: client);
+                },
+              ),
+            ],
           ),
           GoRoute(
             path: OverviewPage.id,
