@@ -31,13 +31,14 @@ class _$PaymentSerializer implements StructuredSerializer<Payment> {
       result
         ..add('payDate')
         ..add(serializers.serialize(value,
-            specifiedType: const FullType(Timestamp)));
+            specifiedType: const FullType(DateTime)));
     }
     value = object.amount;
     if (value != null) {
       result
         ..add('amount')
-        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(double)));
     }
     return result;
   }
@@ -59,11 +60,11 @@ class _$PaymentSerializer implements StructuredSerializer<Payment> {
           break;
         case 'payDate':
           result.payDate = serializers.deserialize(value,
-              specifiedType: const FullType(Timestamp)) as Timestamp?;
+              specifiedType: const FullType(DateTime)) as DateTime?;
           break;
         case 'amount':
           result.amount = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int?;
+              specifiedType: const FullType(double)) as double?;
           break;
       }
     }
@@ -76,9 +77,9 @@ class _$Payment extends Payment {
   @override
   final String? id;
   @override
-  final Timestamp? payDate;
+  final DateTime? payDate;
   @override
-  final int? amount;
+  final double? amount;
 
   factory _$Payment([void Function(PaymentBuilder)? updates]) =>
       (new PaymentBuilder()..update(updates))._build();
@@ -128,13 +129,13 @@ class PaymentBuilder implements Builder<Payment, PaymentBuilder> {
   String? get id => _$this._id;
   set id(String? id) => _$this._id = id;
 
-  Timestamp? _payDate;
-  Timestamp? get payDate => _$this._payDate;
-  set payDate(Timestamp? payDate) => _$this._payDate = payDate;
+  DateTime? _payDate;
+  DateTime? get payDate => _$this._payDate;
+  set payDate(DateTime? payDate) => _$this._payDate = payDate;
 
-  int? _amount;
-  int? get amount => _$this._amount;
-  set amount(int? amount) => _$this._amount = amount;
+  double? _amount;
+  double? get amount => _$this._amount;
+  set amount(double? amount) => _$this._amount = amount;
 
   PaymentBuilder();
 

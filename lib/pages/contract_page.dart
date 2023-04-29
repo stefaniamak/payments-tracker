@@ -9,6 +9,10 @@ class ContractPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(
+        'contract.lessons?.first.startingTime: ${contract.lessons?.first.startingTime}');
+    print('contract.payments?.first.id: ${contract.payments?.first.id}');
+
     return Scaffold(
       body: Text('Contract title: ${contract.title}'),
     );

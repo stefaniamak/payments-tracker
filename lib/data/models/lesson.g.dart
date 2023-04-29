@@ -31,14 +31,14 @@ class _$LessonSerializer implements StructuredSerializer<Lesson> {
       result
         ..add('startingTime')
         ..add(serializers.serialize(value,
-            specifiedType: const FullType(Timestamp)));
+            specifiedType: const FullType(DateTime)));
     }
     value = object.endingTime;
     if (value != null) {
       result
         ..add('endingTime')
         ..add(serializers.serialize(value,
-            specifiedType: const FullType(Timestamp)));
+            specifiedType: const FullType(DateTime)));
     }
     value = object.lessonHours;
     if (value != null) {
@@ -74,11 +74,11 @@ class _$LessonSerializer implements StructuredSerializer<Lesson> {
           break;
         case 'startingTime':
           result.startingTime = serializers.deserialize(value,
-              specifiedType: const FullType(Timestamp)) as Timestamp?;
+              specifiedType: const FullType(DateTime)) as DateTime?;
           break;
         case 'endingTime':
           result.endingTime = serializers.deserialize(value,
-              specifiedType: const FullType(Timestamp)) as Timestamp?;
+              specifiedType: const FullType(DateTime)) as DateTime?;
           break;
         case 'lessonHours':
           result.lessonHours = serializers.deserialize(value,
@@ -99,9 +99,9 @@ class _$Lesson extends Lesson {
   @override
   final String? id;
   @override
-  final Timestamp? startingTime;
+  final DateTime? startingTime;
   @override
-  final Timestamp? endingTime;
+  final DateTime? endingTime;
   @override
   final double? lessonHours;
   @override
@@ -167,14 +167,14 @@ class LessonBuilder implements Builder<Lesson, LessonBuilder> {
   String? get id => _$this._id;
   set id(String? id) => _$this._id = id;
 
-  Timestamp? _startingTime;
-  Timestamp? get startingTime => _$this._startingTime;
-  set startingTime(Timestamp? startingTime) =>
+  DateTime? _startingTime;
+  DateTime? get startingTime => _$this._startingTime;
+  set startingTime(DateTime? startingTime) =>
       _$this._startingTime = startingTime;
 
-  Timestamp? _endingTime;
-  Timestamp? get endingTime => _$this._endingTime;
-  set endingTime(Timestamp? endingTime) => _$this._endingTime = endingTime;
+  DateTime? _endingTime;
+  DateTime? get endingTime => _$this._endingTime;
+  set endingTime(DateTime? endingTime) => _$this._endingTime = endingTime;
 
   double? _lessonHours;
   double? get lessonHours => _$this._lessonHours;

@@ -7,8 +7,8 @@ part 'lesson.g.dart';
 
 abstract class Lesson implements Built<Lesson, LessonBuilder> {
   String? get id;
-  Timestamp? get startingTime;
-  Timestamp? get endingTime;
+  DateTime? get startingTime;
+  DateTime? get endingTime;
   double? get lessonHours;
   double? get hourlyRate;
 
