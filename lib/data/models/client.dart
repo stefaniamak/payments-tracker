@@ -9,7 +9,7 @@ part 'client.g.dart';
 abstract class Client implements Built<Client, ClientBuilder> {
   String? get name;
   String? get id;
-  BuiltList<Contract> get contracts;
+  BuiltList<Contract>? get contracts;
 
   Client._();
   factory Client([void Function(ClientBuilder) updates]) = _$Client;

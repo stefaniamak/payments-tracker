@@ -17,12 +17,7 @@ class _$ClientSerializer implements StructuredSerializer<Client> {
   @override
   Iterable<Object?> serialize(Serializers serializers, Client object,
       {FullType specifiedType = FullType.unspecified}) {
-    final result = <Object?>[
-      'contracts',
-      serializers.serialize(object.contracts,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(Contract)])),
-    ];
+    final result = <Object?>[];
     Object? value;
     value = object.name;
     if (value != null) {
@@ -37,6 +32,14 @@ class _$ClientSerializer implements StructuredSerializer<Client> {
         ..add('id')
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
+    }
+    value = object.contracts;
+    if (value != null) {
+      result
+        ..add('contracts')
+        ..add(serializers.serialize(value,
+            specifiedType:
+                const FullType(BuiltList, const [const FullType(Contract)])));
     }
     return result;
   }
@@ -79,14 +82,12 @@ class _$Client extends Client {
   @override
   final String? id;
   @override
-  final BuiltList<Contract> contracts;
+  final BuiltList<Contract>? contracts;
 
   factory _$Client([void Function(ClientBuilder)? updates]) =>
       (new ClientBuilder()..update(updates))._build();
 
-  _$Client._({this.name, this.id, required this.contracts}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(contracts, r'Client', 'contracts');
-  }
+  _$Client._({this.name, this.id, this.contracts}) : super._();
 
   @override
   Client rebuild(void Function(ClientBuilder) updates) =>
@@ -148,7 +149,7 @@ class ClientBuilder implements Builder<Client, ClientBuilder> {
     if ($v != null) {
       _name = $v.name;
       _id = $v.id;
-      _contracts = $v.contracts.toBuilder();
+      _contracts = $v.contracts?.toBuilder();
       _$v = null;
     }
     return this;
@@ -172,12 +173,12 @@ class ClientBuilder implements Builder<Client, ClientBuilder> {
     _$Client _$result;
     try {
       _$result = _$v ??
-          new _$Client._(name: name, id: id, contracts: contracts.build());
+          new _$Client._(name: name, id: id, contracts: _contracts?.build());
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'contracts';
-        contracts.build();
+        _contracts?.build();
       } catch (e) {
         throw new BuiltValueNestedFieldError(
             r'Client', _$failedField, e.toString());

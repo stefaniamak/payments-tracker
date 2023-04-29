@@ -17,16 +17,7 @@ class _$ContractSerializer implements StructuredSerializer<Contract> {
   @override
   Iterable<Object?> serialize(Serializers serializers, Contract object,
       {FullType specifiedType = FullType.unspecified}) {
-    final result = <Object?>[
-      'lessons',
-      serializers.serialize(object.lessons,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(Lesson)])),
-      'payments',
-      serializers.serialize(object.payments,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(Payment)])),
-    ];
+    final result = <Object?>[];
     Object? value;
     value = object.title;
     if (value != null) {
@@ -48,6 +39,22 @@ class _$ContractSerializer implements StructuredSerializer<Contract> {
         ..add('type')
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
+    }
+    value = object.lessons;
+    if (value != null) {
+      result
+        ..add('lessons')
+        ..add(serializers.serialize(value,
+            specifiedType:
+                const FullType(BuiltList, const [const FullType(Lesson)])));
+    }
+    value = object.payments;
+    if (value != null) {
+      result
+        ..add('payments')
+        ..add(serializers.serialize(value,
+            specifiedType:
+                const FullType(BuiltList, const [const FullType(Payment)])));
     }
     return result;
   }
@@ -102,23 +109,15 @@ class _$Contract extends Contract {
   @override
   final String? type;
   @override
-  final BuiltList<Lesson> lessons;
+  final BuiltList<Lesson>? lessons;
   @override
-  final BuiltList<Payment> payments;
+  final BuiltList<Payment>? payments;
 
   factory _$Contract([void Function(ContractBuilder)? updates]) =>
       (new ContractBuilder()..update(updates))._build();
 
-  _$Contract._(
-      {this.title,
-      this.id,
-      this.type,
-      required this.lessons,
-      required this.payments})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(lessons, r'Contract', 'lessons');
-    BuiltValueNullFieldError.checkNotNull(payments, r'Contract', 'payments');
-  }
+  _$Contract._({this.title, this.id, this.type, this.lessons, this.payments})
+      : super._();
 
   @override
   Contract rebuild(void Function(ContractBuilder) updates) =>
@@ -195,8 +194,8 @@ class ContractBuilder implements Builder<Contract, ContractBuilder> {
       _title = $v.title;
       _id = $v.id;
       _type = $v.type;
-      _lessons = $v.lessons.toBuilder();
-      _payments = $v.payments.toBuilder();
+      _lessons = $v.lessons?.toBuilder();
+      _payments = $v.payments?.toBuilder();
       _$v = null;
     }
     return this;
@@ -224,15 +223,15 @@ class ContractBuilder implements Builder<Contract, ContractBuilder> {
               title: title,
               id: id,
               type: type,
-              lessons: lessons.build(),
-              payments: payments.build());
+              lessons: _lessons?.build(),
+              payments: _payments?.build());
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'lessons';
-        lessons.build();
+        _lessons?.build();
         _$failedField = 'payments';
-        payments.build();
+        _payments?.build();
       } catch (e) {
         throw new BuiltValueNestedFieldError(
             r'Contract', _$failedField, e.toString());

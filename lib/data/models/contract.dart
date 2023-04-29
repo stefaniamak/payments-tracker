@@ -11,8 +11,8 @@ abstract class Contract implements Built<Contract, ContractBuilder> {
   String? get title;
   String? get id;
   String? get type;
-  BuiltList<Lesson> get lessons;
-  BuiltList<Payment> get payments;
+  BuiltList<Lesson>? get lessons;
+  BuiltList<Payment>? get payments;
 
   Contract._();
   factory Contract([void Function(ContractBuilder) updates]) = _$Contract;
