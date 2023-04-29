@@ -19,17 +19,24 @@ class _$ClientSerializer implements StructuredSerializer<Client> {
       {FullType specifiedType = FullType.unspecified}) {
     final result = <Object?>[];
     Object? value;
-    value = object.name;
-    if (value != null) {
-      result
-        ..add('name')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
-    }
     value = object.id;
     if (value != null) {
       result
         ..add('id')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.creatorId;
+    if (value != null) {
+      result
+        ..add('creatorId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.name;
+    if (value != null) {
+      result
+        ..add('name')
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
@@ -55,12 +62,16 @@ class _$ClientSerializer implements StructuredSerializer<Client> {
       iterator.moveNext();
       final Object? value = iterator.current;
       switch (key) {
-        case 'name':
-          result.name = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
-          break;
         case 'id':
           result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'creatorId':
+          result.creatorId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'name':
+          result.name = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
         case 'contracts':
@@ -78,16 +89,18 @@ class _$ClientSerializer implements StructuredSerializer<Client> {
 
 class _$Client extends Client {
   @override
-  final String? name;
-  @override
   final String? id;
+  @override
+  final String? creatorId;
+  @override
+  final String? name;
   @override
   final BuiltList<Contract>? contracts;
 
   factory _$Client([void Function(ClientBuilder)? updates]) =>
       (new ClientBuilder()..update(updates))._build();
 
-  _$Client._({this.name, this.id, this.contracts}) : super._();
+  _$Client._({this.id, this.creatorId, this.name, this.contracts}) : super._();
 
   @override
   Client rebuild(void Function(ClientBuilder) updates) =>
@@ -100,16 +113,18 @@ class _$Client extends Client {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is Client &&
-        name == other.name &&
         id == other.id &&
+        creatorId == other.creatorId &&
+        name == other.name &&
         contracts == other.contracts;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
-    _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, creatorId.hashCode);
+    _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, contracts.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -118,8 +133,9 @@ class _$Client extends Client {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'Client')
-          ..add('name', name)
           ..add('id', id)
+          ..add('creatorId', creatorId)
+          ..add('name', name)
           ..add('contracts', contracts))
         .toString();
   }
@@ -128,13 +144,17 @@ class _$Client extends Client {
 class ClientBuilder implements Builder<Client, ClientBuilder> {
   _$Client? _$v;
 
-  String? _name;
-  String? get name => _$this._name;
-  set name(String? name) => _$this._name = name;
-
   String? _id;
   String? get id => _$this._id;
   set id(String? id) => _$this._id = id;
+
+  String? _creatorId;
+  String? get creatorId => _$this._creatorId;
+  set creatorId(String? creatorId) => _$this._creatorId = creatorId;
+
+  String? _name;
+  String? get name => _$this._name;
+  set name(String? name) => _$this._name = name;
 
   ListBuilder<Contract>? _contracts;
   ListBuilder<Contract> get contracts =>
@@ -147,8 +167,9 @@ class ClientBuilder implements Builder<Client, ClientBuilder> {
   ClientBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _name = $v.name;
       _id = $v.id;
+      _creatorId = $v.creatorId;
+      _name = $v.name;
       _contracts = $v.contracts?.toBuilder();
       _$v = null;
     }
@@ -173,7 +194,11 @@ class ClientBuilder implements Builder<Client, ClientBuilder> {
     _$Client _$result;
     try {
       _$result = _$v ??
-          new _$Client._(name: name, id: id, contracts: _contracts?.build());
+          new _$Client._(
+              id: id,
+              creatorId: creatorId,
+              name: name,
+              contracts: _contracts?.build());
     } catch (_) {
       late String _$failedField;
       try {

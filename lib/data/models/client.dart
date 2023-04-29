@@ -7,8 +7,10 @@ import 'package:payments_tracker/data/models/serializers.dart';
 part 'client.g.dart';
 
 abstract class Client implements Built<Client, ClientBuilder> {
-  String? get name;
   String? get id;
+  String? get creatorId;
+
+  String? get name;
   BuiltList<Contract>? get contracts;
 
   Client._();

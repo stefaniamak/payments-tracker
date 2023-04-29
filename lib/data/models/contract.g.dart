@@ -19,17 +19,31 @@ class _$ContractSerializer implements StructuredSerializer<Contract> {
       {FullType specifiedType = FullType.unspecified}) {
     final result = <Object?>[];
     Object? value;
-    value = object.title;
-    if (value != null) {
-      result
-        ..add('title')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
-    }
     value = object.id;
     if (value != null) {
       result
         ..add('id')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.appUserId;
+    if (value != null) {
+      result
+        ..add('appUserId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.clientId;
+    if (value != null) {
+      result
+        ..add('clientId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.title;
+    if (value != null) {
+      result
+        ..add('title')
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
@@ -70,12 +84,20 @@ class _$ContractSerializer implements StructuredSerializer<Contract> {
       iterator.moveNext();
       final Object? value = iterator.current;
       switch (key) {
-        case 'title':
-          result.title = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
-          break;
         case 'id':
           result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'appUserId':
+          result.appUserId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'clientId':
+          result.clientId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'title':
+          result.title = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
         case 'type':
@@ -103,9 +125,13 @@ class _$ContractSerializer implements StructuredSerializer<Contract> {
 
 class _$Contract extends Contract {
   @override
-  final String? title;
-  @override
   final String? id;
+  @override
+  final String? appUserId;
+  @override
+  final String? clientId;
+  @override
+  final String? title;
   @override
   final String? type;
   @override
@@ -116,7 +142,14 @@ class _$Contract extends Contract {
   factory _$Contract([void Function(ContractBuilder)? updates]) =>
       (new ContractBuilder()..update(updates))._build();
 
-  _$Contract._({this.title, this.id, this.type, this.lessons, this.payments})
+  _$Contract._(
+      {this.id,
+      this.appUserId,
+      this.clientId,
+      this.title,
+      this.type,
+      this.lessons,
+      this.payments})
       : super._();
 
   @override
@@ -130,8 +163,10 @@ class _$Contract extends Contract {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is Contract &&
-        title == other.title &&
         id == other.id &&
+        appUserId == other.appUserId &&
+        clientId == other.clientId &&
+        title == other.title &&
         type == other.type &&
         lessons == other.lessons &&
         payments == other.payments;
@@ -140,8 +175,10 @@ class _$Contract extends Contract {
   @override
   int get hashCode {
     var _$hash = 0;
-    _$hash = $jc(_$hash, title.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, appUserId.hashCode);
+    _$hash = $jc(_$hash, clientId.hashCode);
+    _$hash = $jc(_$hash, title.hashCode);
     _$hash = $jc(_$hash, type.hashCode);
     _$hash = $jc(_$hash, lessons.hashCode);
     _$hash = $jc(_$hash, payments.hashCode);
@@ -152,8 +189,10 @@ class _$Contract extends Contract {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'Contract')
-          ..add('title', title)
           ..add('id', id)
+          ..add('appUserId', appUserId)
+          ..add('clientId', clientId)
+          ..add('title', title)
           ..add('type', type)
           ..add('lessons', lessons)
           ..add('payments', payments))
@@ -164,13 +203,21 @@ class _$Contract extends Contract {
 class ContractBuilder implements Builder<Contract, ContractBuilder> {
   _$Contract? _$v;
 
-  String? _title;
-  String? get title => _$this._title;
-  set title(String? title) => _$this._title = title;
-
   String? _id;
   String? get id => _$this._id;
   set id(String? id) => _$this._id = id;
+
+  String? _appUserId;
+  String? get appUserId => _$this._appUserId;
+  set appUserId(String? appUserId) => _$this._appUserId = appUserId;
+
+  String? _clientId;
+  String? get clientId => _$this._clientId;
+  set clientId(String? clientId) => _$this._clientId = clientId;
+
+  String? _title;
+  String? get title => _$this._title;
+  set title(String? title) => _$this._title = title;
 
   String? _type;
   String? get type => _$this._type;
@@ -191,8 +238,10 @@ class ContractBuilder implements Builder<Contract, ContractBuilder> {
   ContractBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _title = $v.title;
       _id = $v.id;
+      _appUserId = $v.appUserId;
+      _clientId = $v.clientId;
+      _title = $v.title;
       _type = $v.type;
       _lessons = $v.lessons?.toBuilder();
       _payments = $v.payments?.toBuilder();
@@ -220,8 +269,10 @@ class ContractBuilder implements Builder<Contract, ContractBuilder> {
     try {
       _$result = _$v ??
           new _$Contract._(
-              title: title,
               id: id,
+              appUserId: appUserId,
+              clientId: clientId,
+              title: title,
               type: type,
               lessons: _lessons?.build(),
               payments: _payments?.build());

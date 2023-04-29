@@ -8,8 +8,11 @@ import 'package:payments_tracker/data/models/serializers.dart';
 part 'contract.g.dart';
 
 abstract class Contract implements Built<Contract, ContractBuilder> {
-  String? get title;
   String? get id;
+  String? get appUserId;
+  String? get clientId;
+
+  String? get title;
   String? get type;
   BuiltList<Lesson>? get lessons;
   BuiltList<Payment>? get payments;
