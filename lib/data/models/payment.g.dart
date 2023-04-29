@@ -26,6 +26,19 @@ class _$PaymentSerializer implements StructuredSerializer<Payment> {
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
+    value = object.payDate;
+    if (value != null) {
+      result
+        ..add('payDate')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(Timestamp)));
+    }
+    value = object.amount;
+    if (value != null) {
+      result
+        ..add('amount')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
     return result;
   }
 
@@ -44,6 +57,14 @@ class _$PaymentSerializer implements StructuredSerializer<Payment> {
           result.id = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
+        case 'payDate':
+          result.payDate = serializers.deserialize(value,
+              specifiedType: const FullType(Timestamp)) as Timestamp?;
+          break;
+        case 'amount':
+          result.amount = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
       }
     }
 
@@ -54,11 +75,15 @@ class _$PaymentSerializer implements StructuredSerializer<Payment> {
 class _$Payment extends Payment {
   @override
   final String? id;
+  @override
+  final Timestamp? payDate;
+  @override
+  final int? amount;
 
   factory _$Payment([void Function(PaymentBuilder)? updates]) =>
       (new PaymentBuilder()..update(updates))._build();
 
-  _$Payment._({this.id}) : super._();
+  _$Payment._({this.id, this.payDate, this.amount}) : super._();
 
   @override
   Payment rebuild(void Function(PaymentBuilder) updates) =>
@@ -70,20 +95,29 @@ class _$Payment extends Payment {
   @override
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
-    return other is Payment && id == other.id;
+    return other is Payment &&
+        id == other.id &&
+        payDate == other.payDate &&
+        amount == other.amount;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, payDate.hashCode);
+    _$hash = $jc(_$hash, amount.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'Payment')..add('id', id)).toString();
+    return (newBuiltValueToStringHelper(r'Payment')
+          ..add('id', id)
+          ..add('payDate', payDate)
+          ..add('amount', amount))
+        .toString();
   }
 }
 
@@ -94,12 +128,22 @@ class PaymentBuilder implements Builder<Payment, PaymentBuilder> {
   String? get id => _$this._id;
   set id(String? id) => _$this._id = id;
 
+  Timestamp? _payDate;
+  Timestamp? get payDate => _$this._payDate;
+  set payDate(Timestamp? payDate) => _$this._payDate = payDate;
+
+  int? _amount;
+  int? get amount => _$this._amount;
+  set amount(int? amount) => _$this._amount = amount;
+
   PaymentBuilder();
 
   PaymentBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
       _id = $v.id;
+      _payDate = $v.payDate;
+      _amount = $v.amount;
       _$v = null;
     }
     return this;
@@ -120,7 +164,8 @@ class PaymentBuilder implements Builder<Payment, PaymentBuilder> {
   Payment build() => _build();
 
   _$Payment _build() {
-    final _$result = _$v ?? new _$Payment._(id: id);
+    final _$result =
+        _$v ?? new _$Payment._(id: id, payDate: payDate, amount: amount);
     replace(_$result);
     return _$result;
   }
