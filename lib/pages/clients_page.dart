@@ -15,10 +15,13 @@ class ClientsPage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     var appUser = useAppAuthUser();
+
+    if (appUser == null) return Text('loading client page');
+
     return StreamBuilder(
       stream: FirebaseFirestore.instance
           .collection('clients')
-          .where('creatorId', isEqualTo: appUser!.uid)
+          .where('creatorId', isEqualTo: appUser.uid)
           .get()
           .asStream(),
       builder: (context, snap) {
