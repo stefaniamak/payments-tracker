@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:payments_tracker/data/models/contract.dart';
 import 'package:payments_tracker/data/models/lesson.dart';
 import 'package:payments_tracker/data/models/payment.dart';
+import 'package:payments_tracker/pages/bottom_sheets/add_lesson_bottom_sheet.dart';
 
 class ContractPage extends StatelessWidget {
   static const String id = 'contract';
@@ -23,17 +24,20 @@ class ContractPage extends StatelessWidget {
             child: ListView.builder(
               itemBuilder: (context, i) {
                 Lesson lesson = contract.lessons![i];
-                return InkWell(
-                  onTap: () {},
-                  child: Container(
-                    height: 50,
-                    color: Colors.grey,
-                    child: Text(lesson.startingTime.toString()),
-                  ),
+                return Container(
+                  height: 50,
+                  color: Colors.grey,
+                  child: Text(lesson.startingTime.toString()),
                 );
               },
               itemCount: (contract.lessons?.length ?? 0),
             ),
+          ),
+          InkWell(
+            onTap: () {
+              AddLessonBottomSheet.show(context, contract);
+            },
+            child: Text('add lesson'),
           ),
           Expanded(
             child: ListView.builder(
