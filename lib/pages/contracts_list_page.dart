@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:payments_tracker/data/hooks/auth_hooks.dart';
 import 'package:payments_tracker/data/models/client.dart';
 import 'package:payments_tracker/data/models/contract.dart';
+import 'package:payments_tracker/pages/bottom_sheets/add_contract_bottom_sheet.dart';
 import 'package:payments_tracker/pages/clients_page.dart';
 import 'package:payments_tracker/pages/contract_page.dart';
 
@@ -38,10 +39,15 @@ class ContractsListPage extends HookWidget {
 
                 return Column(
                   children: [
-                    Container(
-                      height: 50,
-                      color: Colors.red,
-                      child: Text('add client'),
+                    InkWell(
+                      onTap: () {
+                        AddContractBottomSheet.show(context, client);
+                      },
+                      child: Container(
+                        height: 50,
+                        color: Colors.red,
+                        child: Text('add contract'),
+                      ),
                     ),
                     Expanded(
                       child: ListView.builder(
