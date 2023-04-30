@@ -24,8 +24,7 @@ class ClientsPage extends HookWidget {
       stream: FirebaseFirestore.instance
           .collection('clients')
           .where('creatorId', isEqualTo: appUser.uid)
-          .get()
-          .asStream(),
+          .snapshots(),
       builder: (context, snap) {
         print('snap: ${snap.data?.docs.length}');
 

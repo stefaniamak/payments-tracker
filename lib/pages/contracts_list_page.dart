@@ -25,8 +25,7 @@ class ContractsListPage extends HookWidget {
                   .collection('contracts')
                   .where('appUserId', isEqualTo: appUser!.uid)
                   .where('clientId', isEqualTo: client.id)
-                  .get()
-                  .asStream(),
+                  .snapshots(),
               builder: (context, snap) {
                 print('snap contracts: ${snap.data?.docs.length}');
 
@@ -37,24 +36,35 @@ class ContractsListPage extends HookWidget {
                       snap.data!.docs.map((d) => Contract.fromJson(d.data())!));
                 }
 
-                return ListView.builder(
-                  itemBuilder: (context, i) {
-                    Contract contract = myList[i];
-                    return InkWell(
-                      onTap: () {
-                        context.push(
-                          '/${ClientsPage.id}/${ContractsListPage.id}/${ContractPage.id}',
-                          extra: contract,
-                        );
-                      },
-                      child: Container(
-                        height: 50,
-                        color: Colors.grey,
-                        child: Text(contract.title!),
+                return Column(
+                  children: [
+                    Container(
+                      height: 50,
+                      color: Colors.red,
+                      child: Text('add client'),
+                    ),
+                    Expanded(
+                      child: ListView.builder(
+                        itemBuilder: (context, i) {
+                          Contract contract = myList[i];
+                          return InkWell(
+                            onTap: () {
+                              context.push(
+                                '/${ClientsPage.id}/${ContractsListPage.id}/${ContractPage.id}',
+                                extra: contract,
+                              );
+                            },
+                            child: Container(
+                              height: 50,
+                              color: Colors.grey,
+                              child: Text(contract.title!),
+                            ),
+                          );
+                        },
+                        itemCount: myList.length,
                       ),
-                    );
-                  },
-                  itemCount: myList.length,
+                    ),
+                  ],
                 );
               },
             ),
