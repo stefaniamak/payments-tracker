@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:payments_tracker/data/models/contract.dart';
+import 'package:payments_tracker/data/models/lesson.dart';
+import 'package:payments_tracker/data/models/payment.dart';
 
 class ContractPage extends StatelessWidget {
   static const String id = 'contract';
@@ -14,7 +16,43 @@ class ContractPage extends StatelessWidget {
     print('contract.payments?.first.id: ${contract.payments?.first.id}');
 
     return Scaffold(
-      body: Text('Contract title: ${contract.title}'),
+      body: Column(
+        children: [
+          Text('Contract title: ${contract.title}'),
+          Expanded(
+            child: ListView.builder(
+              itemBuilder: (context, i) {
+                Lesson lesson = contract.lessons![i];
+                return InkWell(
+                  onTap: () {},
+                  child: Container(
+                    height: 50,
+                    color: Colors.grey,
+                    child: Text(lesson.startingTime.toString()),
+                  ),
+                );
+              },
+              itemCount: (contract.lessons?.length ?? 0),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              itemBuilder: (context, i) {
+                Payment payment = contract.payments![i];
+                return InkWell(
+                  onTap: () {},
+                  child: Container(
+                    height: 50,
+                    color: Colors.grey,
+                    child: Text(payment.payDate.toString()),
+                  ),
+                );
+              },
+              itemCount: (contract.payments?.length ?? 0),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
