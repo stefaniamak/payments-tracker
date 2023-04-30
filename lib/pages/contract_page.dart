@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:payments_tracker/data/models/contract.dart';
 import 'package:payments_tracker/data/models/lesson.dart';
 import 'package:payments_tracker/data/models/payment.dart';
+import 'package:payments_tracker/data/models/transaction.dart';
 import 'package:payments_tracker/pages/bottom_sheets/add_lesson_bottom_sheet.dart';
 
 class ContractPage extends StatelessWidget {
@@ -16,6 +17,16 @@ class ContractPage extends StatelessWidget {
         'contract.lessons?.first.startingTime: ${contract.lessons?.first.startingTime}');
     print('contract.payments?.first.id: ${contract.payments?.first.id}');
 
+    List<Transaction> transactions = [
+      ...?contract.lessons,
+      ...?contract.payments
+    ];
+
+    transactions.sort((a, b) {
+      return (b is Payment ? b.payDate : (b as Lesson).startingTime)!
+          .compareTo((a is Payment ? a.payDate : (a as Lesson).startingTime)!);
+    });
+
     return Scaffold(
       body: Column(
         children: [
@@ -23,14 +34,17 @@ class ContractPage extends StatelessWidget {
           Expanded(
             child: ListView.builder(
               itemBuilder: (context, i) {
-                Lesson lesson = contract.lessons![i];
+                var transaction = transactions[i];
                 return Container(
                   height: 50,
-                  color: Colors.grey,
-                  child: Text(lesson.startingTime.toString()),
+                  color: transaction is Lesson ? Colors.orange : Colors.grey,
+                  child: Text((transaction is Lesson
+                          ? transaction.startingTime
+                          : (transaction as Payment).payDate)
+                      .toString()),
                 );
               },
-              itemCount: (contract.lessons?.length ?? 0),
+              itemCount: transactions.length,
             ),
           ),
           InkWell(
@@ -38,22 +52,6 @@ class ContractPage extends StatelessWidget {
               AddLessonBottomSheet.show(context, contract);
             },
             child: Text('add lesson'),
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemBuilder: (context, i) {
-                Payment payment = contract.payments![i];
-                return InkWell(
-                  onTap: () {},
-                  child: Container(
-                    height: 50,
-                    color: Colors.grey,
-                    child: Text(payment.payDate.toString()),
-                  ),
-                );
-              },
-              itemCount: (contract.payments?.length ?? 0),
-            ),
           ),
         ],
       ),

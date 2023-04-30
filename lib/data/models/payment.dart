@@ -1,10 +1,11 @@
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 import 'package:payments_tracker/data/models/serializers.dart';
+import 'package:payments_tracker/data/models/transaction.dart';
 
 part 'payment.g.dart';
 
-abstract class Payment implements Built<Payment, PaymentBuilder> {
+abstract class Payment implements Transaction, Built<Payment, PaymentBuilder> {
   String? get id;
   DateTime? get payDate;
   double? get amount;

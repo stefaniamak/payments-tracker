@@ -44,6 +44,7 @@ class AddLessonBottomSheet extends HookWidget {
                     'lessons': FieldValue.arrayUnion(
                       [
                         {
+                          'id': '${contract.id}_${Timestamp.now()}',
                           'lessonHours': 2,
                           'timestamp': Timestamp.now(),
                         }

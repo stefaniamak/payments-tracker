@@ -1,11 +1,11 @@
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:payments_tracker/data/models/serializers.dart';
+import 'package:payments_tracker/data/models/transaction.dart';
 
 part 'lesson.g.dart';
 
-abstract class Lesson implements Built<Lesson, LessonBuilder> {
+abstract class Lesson implements Transaction, Built<Lesson, LessonBuilder> {
   String? get id;
   DateTime? get startingTime;
   DateTime? get endingTime;
