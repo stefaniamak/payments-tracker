@@ -10,6 +10,9 @@ abstract class Payment implements Transaction, Built<Payment, PaymentBuilder> {
   DateTime? get payDate;
   double? get amount;
 
+  @override
+  DateTime getDate() => payDate!;
+
   Payment._();
   factory Payment([void Function(PaymentBuilder) updates]) = _$Payment;
 

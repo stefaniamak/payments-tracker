@@ -12,6 +12,9 @@ abstract class Lesson implements Transaction, Built<Lesson, LessonBuilder> {
   double? get lessonHours;
   double? get hourlyRate;
 
+  @override
+  DateTime getDate() => startingTime!;
+
   Lesson._();
   factory Lesson([void Function(LessonBuilder) updates]) = _$Lesson;
 
