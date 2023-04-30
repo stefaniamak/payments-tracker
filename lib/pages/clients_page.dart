@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:payments_tracker/data/hooks/auth_hooks.dart';
+import 'package:payments_tracker/pages/bottom_sheets/add_client_bottom_sheet.dart';
 import 'package:payments_tracker/pages/contracts_list_page.dart';
+import 'package:payments_tracker/router/router.dart';
 
 import '../data/models/client.dart';
 
@@ -33,24 +35,40 @@ class ClientsPage extends HookWidget {
           myList.addAll(snap.data!.docs.map((d) => Client.fromJson(d.data())!));
         }
 
-        return ListView.builder(
-          itemBuilder: (context, i) {
-            Client client = myList[i];
-            return InkWell(
+        return Column(
+          children: [
+            InkWell(
               onTap: () {
-                context.push(
-                  '/${ClientsPage.id}/${ContractsListPage.id}',
-                  extra: client,
-                );
+                AddClientBottomSheet.show(rootNavigatorKey.currentContext!);
               },
               child: Container(
                 height: 50,
-                color: Colors.grey,
-                child: Text(client.name!),
+                color: Colors.red,
+                child: Center(child: Text('add client')),
               ),
-            );
-          },
-          itemCount: myList.length,
+            ),
+            Expanded(
+              child: ListView.builder(
+                itemBuilder: (context, i) {
+                  Client client = myList[i];
+                  return InkWell(
+                    onTap: () {
+                      context.push(
+                        '/${ClientsPage.id}/${ContractsListPage.id}',
+                        extra: client,
+                      );
+                    },
+                    child: Container(
+                      height: 50,
+                      color: Colors.grey,
+                      child: Text(client.name!),
+                    ),
+                  );
+                },
+                itemCount: myList.length,
+              ),
+            ),
+          ],
         );
       },
     );
