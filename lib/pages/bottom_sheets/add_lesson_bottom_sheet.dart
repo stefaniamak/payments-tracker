@@ -31,25 +31,31 @@ class AddLessonBottomSheet extends HookWidget {
         Row(
           children: [
             DropDownButtonPicker(
-                pickItemState: addLessonState.pickDateState.monthState),
+              pickItemState: addLessonState.pickDateState.monthState,
+            ),
             DropDownButtonPicker(
-                pickItemState: addLessonState.pickDateState.dayState),
+              pickItemState: addLessonState.pickDateState.dayState,
+            ),
             DropDownButtonPicker(
-                pickItemState: addLessonState.pickDateState.yearState),
+              pickItemState: addLessonState.pickDateState.yearState,
+            ),
           ],
         ),
         Row(
           children: [
             DropDownButtonPicker(
-                pickItemState: addLessonState.pickStartingTimeState.hourState),
+              pickItemState: addLessonState.pickStartingTimeState.hourState,
+            ),
             DropDownButtonPicker(
-                pickItemState:
-                    addLessonState.pickStartingTimeState.minuteState),
+              pickItemState: addLessonState.pickStartingTimeState.minuteState,
+            ),
             SizedBox(width: 24),
             DropDownButtonPicker(
-                pickItemState: addLessonState.pickEndingTimeState.hourState),
+              pickItemState: addLessonState.pickEndingTimeState.hourState,
+            ),
             DropDownButtonPicker(
-                pickItemState: addLessonState.pickEndingTimeState.minuteState),
+              pickItemState: addLessonState.pickEndingTimeState.minuteState,
+            ),
           ],
         ),
       ],
