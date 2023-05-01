@@ -11,6 +11,7 @@ abstract class Lesson implements AppTransaction, Built<Lesson, LessonBuilder> {
   DateTime? get endingTime;
   double? get lessonHours;
   double? get hourlyRate;
+  String? get title;
 
   @override
   DateTime getDate() => DateTime.now(); // startingTime!;

@@ -54,6 +54,13 @@ class _$LessonSerializer implements StructuredSerializer<Lesson> {
         ..add(serializers.serialize(value,
             specifiedType: const FullType(double)));
     }
+    value = object.title;
+    if (value != null) {
+      result
+        ..add('title')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
     return result;
   }
 
@@ -88,6 +95,10 @@ class _$LessonSerializer implements StructuredSerializer<Lesson> {
           result.hourlyRate = serializers.deserialize(value,
               specifiedType: const FullType(double)) as double?;
           break;
+        case 'title':
+          result.title = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
       }
     }
 
@@ -106,6 +117,8 @@ class _$Lesson extends Lesson {
   final double? lessonHours;
   @override
   final double? hourlyRate;
+  @override
+  final String? title;
 
   factory _$Lesson([void Function(LessonBuilder)? updates]) =>
       (new LessonBuilder()..update(updates))._build();
@@ -115,7 +128,8 @@ class _$Lesson extends Lesson {
       this.startingTime,
       this.endingTime,
       this.lessonHours,
-      this.hourlyRate})
+      this.hourlyRate,
+      this.title})
       : super._();
 
   @override
@@ -133,7 +147,8 @@ class _$Lesson extends Lesson {
         startingTime == other.startingTime &&
         endingTime == other.endingTime &&
         lessonHours == other.lessonHours &&
-        hourlyRate == other.hourlyRate;
+        hourlyRate == other.hourlyRate &&
+        title == other.title;
   }
 
   @override
@@ -144,6 +159,7 @@ class _$Lesson extends Lesson {
     _$hash = $jc(_$hash, endingTime.hashCode);
     _$hash = $jc(_$hash, lessonHours.hashCode);
     _$hash = $jc(_$hash, hourlyRate.hashCode);
+    _$hash = $jc(_$hash, title.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -155,7 +171,8 @@ class _$Lesson extends Lesson {
           ..add('startingTime', startingTime)
           ..add('endingTime', endingTime)
           ..add('lessonHours', lessonHours)
-          ..add('hourlyRate', hourlyRate))
+          ..add('hourlyRate', hourlyRate)
+          ..add('title', title))
         .toString();
   }
 }
@@ -184,6 +201,10 @@ class LessonBuilder implements Builder<Lesson, LessonBuilder> {
   double? get hourlyRate => _$this._hourlyRate;
   set hourlyRate(double? hourlyRate) => _$this._hourlyRate = hourlyRate;
 
+  String? _title;
+  String? get title => _$this._title;
+  set title(String? title) => _$this._title = title;
+
   LessonBuilder();
 
   LessonBuilder get _$this {
@@ -194,6 +215,7 @@ class LessonBuilder implements Builder<Lesson, LessonBuilder> {
       _endingTime = $v.endingTime;
       _lessonHours = $v.lessonHours;
       _hourlyRate = $v.hourlyRate;
+      _title = $v.title;
       _$v = null;
     }
     return this;
@@ -220,7 +242,8 @@ class LessonBuilder implements Builder<Lesson, LessonBuilder> {
             startingTime: startingTime,
             endingTime: endingTime,
             lessonHours: lessonHours,
-            hourlyRate: hourlyRate);
+            hourlyRate: hourlyRate,
+            title: title);
     replace(_$result);
     return _$result;
   }
