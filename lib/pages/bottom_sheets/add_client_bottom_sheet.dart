@@ -1,7 +1,6 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:payments_tracker/data/hooks/auth_hooks.dart';
+import 'package:payments_tracker/data/hooks/client_hooks.dart';
 import 'package:payments_tracker/pages/bottom_sheets/bottom_sheet_base.dart';
 
 class AddClientBottomSheet extends HookWidget {
@@ -16,9 +15,7 @@ class AddClientBottomSheet extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    var appUser = useAppAuthUser();
-
-    if (appUser == null) return Text('loading client page');
+    var addClientState = useAddClientState();
 
     return BottomSheetBase(
       height: 338 + MediaQuery.of(context).padding.bottom,
@@ -26,27 +23,13 @@ class AddClientBottomSheet extends HookWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: [
-            Text('this is the bottom sheet'),
-            TextField(),
+            Text('this is the add client sheet'),
+            TextField(controller: addClientState.nameTextController),
             SizedBox(height: 24),
             InkWell(
-              onTap: () {
-                // todo: create new client to database
-                FirebaseFirestore.instance.collection('clients').add({
-                  'name': 'Maria',
-                  'creatorId': appUser.uid,
-                }).then((value) {
-                  print("value: ${value.id}");
-                  FirebaseFirestore.instance
-                      .collection('clients')
-                      .doc(value.id)
-                      .update({
-                    "id": value.id,
-                  });
-                });
-              },
+              onTap: addClientState.canAdd ? addClientState.add : null,
               child: Container(
-                color: Colors.red,
+                color: addClientState.canAdd ? Colors.red : Colors.grey,
                 child: Text('create client'),
               ),
             ),
