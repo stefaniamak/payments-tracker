@@ -23,6 +23,7 @@ class AddClientBottomSheet extends HookWidget {
       insertProperties: [
         TextField(controller: addClientState.nameTextController),
       ],
+      sheetHeight: 150,
     );
   }
 }

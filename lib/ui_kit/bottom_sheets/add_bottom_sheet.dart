@@ -36,7 +36,7 @@ class AddBottomSheet extends HookWidget {
           children: [
             Text('Add $objectName'),
             ...?insertProperties,
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             InkWell(
               onTap: addState.canAdd ? addState.add : null,
               child: Container(
