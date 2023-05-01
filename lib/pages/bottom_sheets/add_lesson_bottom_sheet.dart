@@ -4,6 +4,7 @@ import 'package:payments_tracker/data/hooks/transaction_hooks.dart';
 import 'package:payments_tracker/data/models/contract.dart';
 import 'package:payments_tracker/ui_kit/bottom_sheets/add_bottom_sheet.dart';
 import 'package:payments_tracker/ui_kit/bottom_sheets/bottom_sheet_base.dart';
+import 'package:payments_tracker/ui_kit/pickers/drop_down_button_picker.dart';
 
 class AddLessonBottomSheet extends HookWidget {
   const AddLessonBottomSheet({Key? key, required this.contract})
@@ -26,8 +27,9 @@ class AddLessonBottomSheet extends HookWidget {
       addState: addLessonState,
       insertProperties: [
         TextField(controller: addLessonState.titleTextController),
+        DropDownButtonPicker(),
       ],
-      sheetHeight: 150,
+      sheetHeight: 350,
     );
   }
 }

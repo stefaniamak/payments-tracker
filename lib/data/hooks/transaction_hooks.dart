@@ -4,15 +4,18 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
-import 'package:payments_tracker/data/hooks/auth_hooks.dart';
 import 'package:payments_tracker/data/hooks/reusable_hooks.dart';
 import 'package:payments_tracker/data/models/contract.dart';
 
 class AddLessonState extends AddState {
   final TextEditingController titleTextController;
+  final TextEditingController lessonHoursTextController;
+  final TextEditingController hourlyRateTextController;
 
   AddLessonState({
     required this.titleTextController,
+    required this.lessonHoursTextController,
+    required this.hourlyRateTextController,
     required super.isLoading,
     required super.add,
     required super.canAdd,
@@ -20,12 +23,13 @@ class AddLessonState extends AddState {
 }
 
 AddLessonState useAddLessonState(Contract contract) {
-  var appUser = useLatestAppAuthUser()!;
   var context = useContext();
 
   final isLoading$ = useState(false);
   final canAdd$ = useState(false);
   final titleTextEditingController = useTextEditingController();
+  final lessonHoursTextController = useTextEditingController();
+  final hourlyRateTextController = useTextEditingController();
 
   useMemoized(() => titleTextEditingController.addListener(
       () => canAdd$.value = titleTextEditingController.text != ''));
@@ -70,6 +74,8 @@ AddLessonState useAddLessonState(Contract contract) {
 
   return AddLessonState(
     titleTextController: titleTextEditingController,
+    lessonHoursTextController: lessonHoursTextController,
+    hourlyRateTextController: hourlyRateTextController,
     isLoading: isLoading$.value,
     add: add,
     canAdd: canAdd$.value,
