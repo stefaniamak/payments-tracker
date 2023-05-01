@@ -7,7 +7,8 @@ class DateTimeHelper {
     return DateTime.now().copyWith(
       year: pickDateState.yearState.value,
       month: pickDateState.monthState.items
-          .indexOf(pickDateState.monthState.value),
+              .indexOf(pickDateState.monthState.value) +
+          1,
       day: pickDateState.dayState.value,
       hour: pickTimeState.hourState.value,
       minute: pickTimeState.minuteState.value,
@@ -17,7 +18,7 @@ class DateTimeHelper {
   }
 
   static Timestamp getTimestampFromDateTime(DateTime dateTime) {
-    return Timestamp.fromMicrosecondsSinceEpoch(
+    return Timestamp.fromMillisecondsSinceEpoch(
         (dateTime.millisecondsSinceEpoch));
   }
 }
