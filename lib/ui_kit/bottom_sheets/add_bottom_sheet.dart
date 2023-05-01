@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:payments_tracker/data/hooks/reusable_hooks.dart';
-import 'package:payments_tracker/pages/bottom_sheets/bottom_sheet_base.dart';
+import 'package:payments_tracker/ui_kit/bottom_sheets/bottom_sheet_base.dart';
 
 class AddBottomSheet extends HookWidget {
   final String? objectName;

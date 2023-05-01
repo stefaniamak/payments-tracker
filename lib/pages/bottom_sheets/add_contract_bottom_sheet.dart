@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:payments_tracker/data/hooks/auth_hooks.dart';
 import 'package:payments_tracker/data/models/client.dart';
-import 'package:payments_tracker/pages/bottom_sheets/bottom_sheet_base.dart';
+import 'package:payments_tracker/ui_kit/bottom_sheets/bottom_sheet_base.dart';
 
 class AddContractBottomSheet extends HookWidget {
   const AddContractBottomSheet({Key? key, required this.client})
