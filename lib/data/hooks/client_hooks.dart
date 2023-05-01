@@ -37,7 +37,7 @@ AddClientState useAddClientState() {
       await FirebaseFirestore.instance.collection('clients').add({
         'name': nameTextEditingController.text,
         'creatorId': appUser.uid,
-        'dateCreated': Timestamp.now(),
+        'createdAt': Timestamp.now(),
       }).then((value) async {
         await FirebaseFirestore.instance
             .collection('clients')
