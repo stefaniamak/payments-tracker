@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:payments_tracker/data/hooks/picker_hooks.dart';
 import 'package:payments_tracker/data/hooks/transaction_hooks.dart';
 import 'package:payments_tracker/data/models/contract.dart';
 import 'package:payments_tracker/ui_kit/bottom_sheets/add_bottom_sheet.dart';
@@ -23,8 +22,6 @@ class AddLessonBottomSheet extends HookWidget {
   @override
   Widget build(BuildContext context) {
     var addLessonState = useAddLessonState(contract);
-    var pickDateState = usePickDateState();
-    var pickTimeState = usePickTimeState();
 
     return AddBottomSheet(
       objectName: 'Lesson',
@@ -33,14 +30,24 @@ class AddLessonBottomSheet extends HookWidget {
         TextField(controller: addLessonState.titleTextController),
         Row(
           children: [
-            DropDownButtonPicker(pickItemState: pickDateState.monthState),
-            DropDownButtonPicker(pickItemState: pickDateState.dayState),
+            DropDownButtonPicker(
+                pickItemState: addLessonState.pickDateState.monthState),
+            DropDownButtonPicker(
+                pickItemState: addLessonState.pickDateState.dayState),
           ],
         ),
         Row(
           children: [
-            DropDownButtonPicker(pickItemState: pickTimeState.hourState),
-            DropDownButtonPicker(pickItemState: pickTimeState.minuteState),
+            DropDownButtonPicker(
+                pickItemState: addLessonState.pickStartingTimeState.hourState),
+            DropDownButtonPicker(
+                pickItemState:
+                    addLessonState.pickStartingTimeState.minuteState),
+            SizedBox(width: 24),
+            DropDownButtonPicker(
+                pickItemState: addLessonState.pickEndingTimeState.hourState),
+            DropDownButtonPicker(
+                pickItemState: addLessonState.pickEndingTimeState.minuteState),
           ],
         ),
       ],

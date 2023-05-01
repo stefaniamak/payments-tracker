@@ -66,5 +66,8 @@ PickTimeState usePickTimeState() {
   final minuteState =
       usePickItemState(CalendarParameters.minutes, DateTime.now().minute);
 
-  return PickTimeState(hourState: hourState, minuteState: minuteState);
+  return PickTimeState(
+    hourState: hourState,
+    minuteState: minuteState,
+  );
 }

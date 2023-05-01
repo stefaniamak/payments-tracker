@@ -4,6 +4,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
+import 'package:payments_tracker/data/helpers/date_time_helper.dart';
+import 'package:payments_tracker/data/hooks/picker_hooks.dart';
 import 'package:payments_tracker/data/hooks/reusable_hooks.dart';
 import 'package:payments_tracker/data/models/contract.dart';
 
@@ -11,11 +13,17 @@ class AddLessonState extends AddState {
   final TextEditingController titleTextController;
   final TextEditingController lessonHoursTextController;
   final TextEditingController hourlyRateTextController;
+  final PickDateState pickDateState;
+  final PickTimeState pickStartingTimeState;
+  final PickTimeState pickEndingTimeState;
 
   AddLessonState({
     required this.titleTextController,
     required this.lessonHoursTextController,
     required this.hourlyRateTextController,
+    required this.pickDateState,
+    required this.pickStartingTimeState,
+    required this.pickEndingTimeState,
     required super.isLoading,
     required super.add,
     required super.canAdd,
@@ -30,6 +38,9 @@ AddLessonState useAddLessonState(Contract contract) {
   final titleTextEditingController = useTextEditingController();
   final lessonHoursTextController = useTextEditingController();
   final hourlyRateTextController = useTextEditingController();
+  final pickDateState = usePickDateState();
+  final pickStartingTimeState = usePickTimeState();
+  final pickEndingTimeState = usePickTimeState();
 
   useMemoized(() => titleTextEditingController.addListener(
       () => canAdd$.value = titleTextEditingController.text != ''));
@@ -39,6 +50,11 @@ AddLessonState useAddLessonState(Contract contract) {
       isLoading$.value = true;
       print(
           'titleTextEditingController.text: ${titleTextEditingController.text}');
+      DateTime startingTime = DateTimeHelper.getDateTimeFromStates(
+          pickDateState, pickStartingTimeState);
+      DateTime endingTime = DateTimeHelper.getDateTimeFromStates(
+          pickDateState, pickEndingTimeState);
+
       await FirebaseFirestore.instance
           .collection('contracts')
           .doc(contract.id)
@@ -51,6 +67,8 @@ AddLessonState useAddLessonState(Contract contract) {
                     '${contract.id}_${Timestamp.now().microsecondsSinceEpoch}',
                 'lessonHours': 2,
                 'createdAt': Timestamp.now(),
+                'startingTime': startingTime.millisecondsSinceEpoch,
+                'endingTime': endingTime.millisecondsSinceEpoch,
               }
             ],
           )
@@ -76,6 +94,9 @@ AddLessonState useAddLessonState(Contract contract) {
     titleTextController: titleTextEditingController,
     lessonHoursTextController: lessonHoursTextController,
     hourlyRateTextController: hourlyRateTextController,
+    pickDateState: pickDateState,
+    pickStartingTimeState: pickStartingTimeState,
+    pickEndingTimeState: pickEndingTimeState,
     isLoading: isLoading$.value,
     add: add,
     canAdd: canAdd$.value,
