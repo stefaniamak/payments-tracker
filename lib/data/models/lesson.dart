@@ -5,7 +5,7 @@ import 'package:payments_tracker/data/models/transaction.dart';
 
 part 'lesson.g.dart';
 
-abstract class Lesson implements Transaction, Built<Lesson, LessonBuilder> {
+abstract class Lesson implements AppTransaction, Built<Lesson, LessonBuilder> {
   String? get id;
   DateTime? get startingTime;
   DateTime? get endingTime;
@@ -13,7 +13,7 @@ abstract class Lesson implements Transaction, Built<Lesson, LessonBuilder> {
   double? get hourlyRate;
 
   @override
-  DateTime getDate() => startingTime!;
+  DateTime getDate() => DateTime.now(); // startingTime!;
 
   Lesson._();
   factory Lesson([void Function(LessonBuilder) updates]) = _$Lesson;

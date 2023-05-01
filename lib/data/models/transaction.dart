@@ -1,3 +1,3 @@
-abstract class Transaction {
+abstract class AppTransaction {
   DateTime getDate();
 }

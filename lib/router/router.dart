@@ -48,7 +48,7 @@ GoRouter createRouter() {
                     parentNavigatorKey: rootNavigatorKey,
                     builder: (context, state) {
                       Contract contract = state.extra as Contract;
-                      return ContractPage(contract: contract);
+                      return ContractPage(initialContract: contract);
                     },
                   ),
                 ],

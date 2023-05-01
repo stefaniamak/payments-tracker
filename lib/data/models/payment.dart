@@ -5,7 +5,8 @@ import 'package:payments_tracker/data/models/transaction.dart';
 
 part 'payment.g.dart';
 
-abstract class Payment implements Transaction, Built<Payment, PaymentBuilder> {
+abstract class Payment
+    implements AppTransaction, Built<Payment, PaymentBuilder> {
   String? get id;
   DateTime? get payDate;
   double? get amount;
