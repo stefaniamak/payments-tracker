@@ -34,6 +34,8 @@ class AddLessonBottomSheet extends HookWidget {
                 pickItemState: addLessonState.pickDateState.monthState),
             DropDownButtonPicker(
                 pickItemState: addLessonState.pickDateState.dayState),
+            DropDownButtonPicker(
+                pickItemState: addLessonState.pickDateState.yearState),
           ],
         ),
         Row(

@@ -31,10 +31,12 @@ PickItemState usePickItemState(List<dynamic> list, [initialItem]) {
 class PickDateState {
   final PickItemState monthState;
   final PickItemState dayState;
+  final PickItemState yearState;
 
   PickDateState({
     required this.monthState,
     required this.dayState,
+    required this.yearState,
   });
 }
 
@@ -46,7 +48,14 @@ PickDateState usePickDateState() {
   final dayState =
       usePickItemState(CalendarParameters.days, DateTime.now().day);
 
-  return PickDateState(monthState: monthState, dayState: dayState);
+  final yearState =
+      usePickItemState(CalendarParameters.years, DateTime.now().year);
+
+  return PickDateState(
+    monthState: monthState,
+    dayState: dayState,
+    yearState: yearState,
+  );
 }
 
 class PickTimeState {

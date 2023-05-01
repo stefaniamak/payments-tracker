@@ -4,7 +4,7 @@ class DateTimeHelper {
   static DateTime getDateTimeFromStates(
       PickDateState pickDateState, PickTimeState pickTimeState) {
     return DateTime.now().copyWith(
-      year: 2023,
+      year: pickDateState.yearState.value,
       month: pickDateState.monthState.items
           .indexOf(pickDateState.monthState.value),
       day: pickDateState.dayState.value,
