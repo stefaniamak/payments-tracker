@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:payments_tracker/data/hooks/picker_hooks.dart';
 
 class DateTimeHelper {
@@ -13,5 +14,10 @@ class DateTimeHelper {
       millisecond: 0,
       microsecond: 0,
     );
+  }
+
+  static Timestamp getTimestampFromDateTime(DateTime dateTime) {
+    return Timestamp.fromMicrosecondsSinceEpoch(
+        (dateTime.millisecondsSinceEpoch));
   }
 }

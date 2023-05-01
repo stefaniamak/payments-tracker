@@ -67,8 +67,10 @@ AddLessonState useAddLessonState(Contract contract) {
                     '${contract.id}_${Timestamp.now().microsecondsSinceEpoch}',
                 'lessonHours': 2,
                 'createdAt': Timestamp.now(),
-                'startingTime': startingTime.millisecondsSinceEpoch,
-                'endingTime': endingTime.millisecondsSinceEpoch,
+                'startingTime':
+                    DateTimeHelper.getTimestampFromDateTime(startingTime),
+                'endingTime':
+                    DateTimeHelper.getTimestampFromDateTime(endingTime),
               }
             ],
           )
