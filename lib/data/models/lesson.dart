@@ -14,11 +14,13 @@ abstract class Lesson implements AppTransaction, Built<Lesson, LessonBuilder> {
   double? get hourlyRate;
   String? get title;
 
+  // todo: has error with converting timestamp to datetime
   @override
-  DateTime getDate() => startingTime!;
+  DateTime getDate() => startingTime!.add(const Duration(hours: 3));
 
   @override
-  String getFormattedDate() => DateFormat.MMMMEEEEd('en').format(getDate());
+  String getFormattedDate() =>
+      '${DateFormat.MMMMEEEEd('en').format(getDate())} ${DateFormat.Hm('en').format(getDate())}';
 
   Lesson._();
   factory Lesson([void Function(LessonBuilder) updates]) = _$Lesson;
