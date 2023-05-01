@@ -1,5 +1,6 @@
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
+import 'package:intl/intl.dart';
 import 'package:payments_tracker/data/models/serializers.dart';
 import 'package:payments_tracker/data/models/transaction.dart';
 
@@ -13,6 +14,9 @@ abstract class Payment
 
   @override
   DateTime getDate() => payDate!;
+
+  @override
+  String getFormattedDate() => DateFormat.MMMMEEEEd('en').format(getDate());
 
   Payment._();
   factory Payment([void Function(PaymentBuilder) updates]) = _$Payment;

@@ -46,7 +46,7 @@ class ContractPage extends StatelessWidget {
                         height: 50,
                         color:
                             transaction is Lesson ? Colors.orange : Colors.grey,
-                        child: Text(transaction.getDate().toString()),
+                        child: Text(transaction.getFormattedDate()),
                       );
                     },
                     itemCount: transactions.length,

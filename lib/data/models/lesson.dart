@@ -1,5 +1,6 @@
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
+import 'package:intl/intl.dart';
 import 'package:payments_tracker/data/models/serializers.dart';
 import 'package:payments_tracker/data/models/transaction.dart';
 
@@ -14,7 +15,10 @@ abstract class Lesson implements AppTransaction, Built<Lesson, LessonBuilder> {
   String? get title;
 
   @override
-  DateTime getDate() => DateTime.now(); // startingTime!;
+  DateTime getDate() => startingTime!;
+
+  @override
+  String getFormattedDate() => DateFormat.MMMMEEEEd('en').format(getDate());
 
   Lesson._();
   factory Lesson([void Function(LessonBuilder) updates]) = _$Lesson;

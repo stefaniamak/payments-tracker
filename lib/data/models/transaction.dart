@@ -1,5 +1,8 @@
+import 'package:intl/intl.dart';
+
 abstract class AppTransaction {
   DateTime getDate();
+  String getFormattedDate() => DateFormat.MMMMEEEEd('en').format(getDate());
 }
 
 class CalendarParameters {
