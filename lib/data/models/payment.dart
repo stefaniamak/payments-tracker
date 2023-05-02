@@ -13,10 +13,11 @@ abstract class Payment
   double? get amount;
 
   @override
-  DateTime getDate() => payDate!;
+  DateTime getDate() => payDate!.add(const Duration(hours: 3));
 
   @override
-  String getFormattedDate() => DateFormat.MMMMEEEEd('en').format(getDate());
+  String getFormattedDate() =>
+      '${DateFormat.MMMMEEEEd('en').format(getDate())} ${DateFormat.Hm('en').format(getDate())}';
 
   Payment._();
   factory Payment([void Function(PaymentBuilder) updates]) = _$Payment;

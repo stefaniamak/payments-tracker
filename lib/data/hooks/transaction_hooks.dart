@@ -104,3 +104,88 @@ AddLessonState useAddLessonState(Contract contract) {
     canAdd: canAdd$.value,
   );
 }
+
+class AddPaymentState extends AddState {
+  final TextEditingController amountTextController;
+  final TextEditingController lessonHoursTextController;
+  final TextEditingController hourlyRateTextController;
+  final PickDateState pickDateState;
+  final PickTimeState pickPayDayTimeState;
+
+  AddPaymentState({
+    required this.amountTextController,
+    required this.lessonHoursTextController,
+    required this.hourlyRateTextController,
+    required this.pickDateState,
+    required this.pickPayDayTimeState,
+    required super.isLoading,
+    required super.add,
+    required super.canAdd,
+  });
+}
+
+AddPaymentState useAddPaymentState(Contract contract) {
+  var context = useContext();
+
+  final isLoading$ = useState(false);
+  final canAdd$ = useState(false);
+  final amountTextController = useTextEditingController();
+  final lessonHoursTextController = useTextEditingController();
+  final hourlyRateTextController = useTextEditingController();
+  final pickDateState = usePickDateState();
+  final pickPayDayTimeState = usePickTimeState();
+
+  useMemoized(() => amountTextController
+      .addListener(() => canAdd$.value = amountTextController.text != ''));
+
+  final add = useCallback(() async {
+    try {
+      isLoading$.value = true;
+      DateTime payDateTime = DateTimeHelper.getDateTimeFromStates(
+          pickDateState, pickPayDayTimeState);
+
+      await FirebaseFirestore.instance
+          .collection('contracts')
+          .doc(contract.id)
+          .update(
+        {
+          'payments': FieldValue.arrayUnion(
+            [
+              {
+                'id':
+                    '${contract.id}_${Timestamp.now().microsecondsSinceEpoch}',
+                'createdAt': Timestamp.now(),
+                'amountTextController': amountTextController.text,
+                'payDate': DateTimeHelper.getTimestampFromDateTime(payDateTime),
+              }
+            ],
+          )
+        },
+      );
+
+      isLoading$.value = false;
+      // ignore: use_build_context_synchronously
+      context.pop();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Payment created.')),
+      );
+    } catch (error) {
+      isLoading$.value = false;
+      log('error: $error');
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Failed to create payment.')),
+      );
+    }
+  }, []);
+
+  return AddPaymentState(
+    amountTextController: amountTextController,
+    lessonHoursTextController: lessonHoursTextController,
+    hourlyRateTextController: hourlyRateTextController,
+    pickDateState: pickDateState,
+    pickPayDayTimeState: pickPayDayTimeState,
+    isLoading: isLoading$.value,
+    add: add,
+    canAdd: canAdd$.value,
+  );
+}

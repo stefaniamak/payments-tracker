@@ -4,6 +4,7 @@ import 'package:payments_tracker/data/models/contract.dart';
 import 'package:payments_tracker/data/models/lesson.dart';
 import 'package:payments_tracker/data/models/transaction.dart';
 import 'package:payments_tracker/pages/bottom_sheets/add_lesson_bottom_sheet.dart';
+import 'package:payments_tracker/pages/bottom_sheets/add_payment_bottom_sheet.dart';
 
 class ContractPage extends StatelessWidget {
   static const String id = 'contract';
@@ -59,6 +60,15 @@ class ContractPage extends StatelessWidget {
                   child: Container(
                       color: snap.hasData ? Colors.red : Colors.grey,
                       child: Text('add lesson')),
+                ),
+                InkWell(
+                  onTap: () {
+                    AddPaymentBottomSheet.show(context, contract);
+                  },
+                  child: Container(
+                    color: snap.hasData ? Colors.red : Colors.grey,
+                    child: Text('add payment'),
+                  ),
                 ),
               ],
             );
