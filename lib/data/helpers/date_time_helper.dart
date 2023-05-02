@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:intl/intl.dart';
 import 'package:payments_tracker/data/hooks/picker_hooks.dart';
 
 class DateTimeHelper {
@@ -21,4 +22,7 @@ class DateTimeHelper {
     return Timestamp.fromMillisecondsSinceEpoch(
         (dateTime.millisecondsSinceEpoch));
   }
+
+  static String getFormattedDate(DateTime dateTime) =>
+      '${DateFormat.MMMMEEEEd('en').format(dateTime)} ${DateFormat.Hm('en').format(dateTime)}';
 }
