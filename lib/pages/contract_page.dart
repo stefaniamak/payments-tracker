@@ -17,62 +17,64 @@ class ContractPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: StreamBuilder(
-          stream: FirebaseFirestore.instance
-              .collection('contracts')
-              .where('id', isEqualTo: initialContract.id)
-              .snapshots(),
-          builder: (context, snap) {
-            print('snap contracts: ${snap.data?.docs.length}');
+        stream: FirebaseFirestore.instance
+            .collection('contracts')
+            .where('id', isEqualTo: initialContract.id)
+            .snapshots(),
+        builder: (context, snap) {
+          print('snap contracts: ${snap.data?.docs.length}');
 
-            Contract contract = snap.hasData
-                ? Contract.fromJson(snap.data!.docs.first.data())!
-                : initialContract;
+          Contract contract = snap.hasData
+              ? Contract.fromJson(snap.data!.docs.first.data())!
+              : initialContract;
 
-            List<AppTransaction> transactions = [
-              ...?contract.lessons,
-              ...?contract.payments
-            ];
+          List<AppTransaction> transactions = [
+            ...?contract.lessons,
+            ...?contract.payments
+          ];
 
-            transactions.sort((a, b) {
-              return b.getDate().compareTo(a.getDate());
-            });
-            return Column(
-              children: [
-                Text('Contract title: ${contract.title}'),
-                Expanded(
-                  child: ListView.builder(
-                    itemBuilder: (context, i) {
-                      var transaction = transactions[i];
-                      return Container(
-                        height: 50,
-                        color:
-                            transaction is Lesson ? Colors.orange : Colors.grey,
-                        child: Text(transaction.getFormattedDate()),
-                      );
-                    },
-                    itemCount: transactions.length,
-                  ),
-                ),
-                InkWell(
-                  onTap: () {
-                    AddLessonBottomSheet.show(context, contract);
+          transactions.sort((a, b) {
+            return b.getDate().compareTo(a.getDate());
+          });
+          return Column(
+            children: [
+              Text('Contract title: ${contract.title}'),
+              Expanded(
+                child: ListView.builder(
+                  itemBuilder: (context, i) {
+                    var transaction = transactions[i];
+                    return Container(
+                      height: 50,
+                      color:
+                          transaction is Lesson ? Colors.orange : Colors.grey,
+                      child: Text(transaction.getFormattedDate()),
+                    );
                   },
-                  child: Container(
-                      color: snap.hasData ? Colors.red : Colors.grey,
-                      child: Text('add lesson')),
+                  itemCount: transactions.length,
                 ),
-                InkWell(
-                  onTap: () {
-                    AddPaymentBottomSheet.show(context, contract);
-                  },
-                  child: Container(
-                    color: snap.hasData ? Colors.red : Colors.grey,
-                    child: Text('add payment'),
-                  ),
+              ),
+              InkWell(
+                onTap: () {
+                  AddLessonBottomSheet.show(context, contract);
+                },
+                child: Container(
+                  color: snap.hasData ? Colors.red : Colors.grey,
+                  child: Text('add lesson'),
                 ),
-              ],
-            );
-          }),
+              ),
+              InkWell(
+                onTap: () {
+                  AddPaymentBottomSheet.show(context, contract);
+                },
+                child: Container(
+                  color: snap.hasData ? Colors.red : Colors.grey,
+                  child: Text('add payment'),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
