@@ -19,7 +19,7 @@ class AuthService {
   late final StreamSubscription _authStateSubscription;
 
   Stream<User?> get user => _currentUser$;
-  User? get latestUser => _currentUser$.value;
+  User? get currentUser => _currentUser$.value;
 
   Future<void> login(String email, String password) async {
     final UserCredential credential =

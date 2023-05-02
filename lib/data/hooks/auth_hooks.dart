@@ -16,6 +16,6 @@ User? useAppAuthUser() {
 
 User? useLatestAppAuthUser() {
   final AuthService service = useAuthService();
-  final user = useMemoized(() => service.latestUser, [service.user]);
+  final user = useMemoized(() => service.currentUser, [service.user]);
   return user;
 }
