@@ -81,10 +81,59 @@ class ContractsListPage extends HookWidget {
                     extra: contract,
                   );
                 },
-                child: Container(
-                  height: 50,
-                  color: Colors.grey,
-                  child: Text(contract.title!),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      height: 65,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: PaymiColors.secondary),
+                        borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(16),
+                          bottomLeft: Radius.circular(16),
+                        ),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Icon(
+                        Icons.newspaper,
+                        color: PaymiColors.secondary,
+                        size: 32,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Expanded(
+                      child: Container(
+                        height: 65,
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 4,
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        decoration: BoxDecoration(
+                          color: PaymiColors.secondary,
+                          borderRadius: const BorderRadius.only(
+                            // bottomLeft: Radius.circular(16),
+                            topRight: Radius.circular(16),
+                            bottomRight: Radius.circular(16),
+                          ),
+                        ),
+                        child: Center(
+                          child: Row(
+                            children: [
+                              Text(
+                                contract.title!,
+                                style: TextStyle(
+                                  color: PaymiColors.white,
+                                  fontSize: 18,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               );
             },
