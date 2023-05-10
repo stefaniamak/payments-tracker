@@ -28,7 +28,7 @@ class KitButton extends StatelessWidget {
           height: 24, //38,
           child: NeumorphicButton(
             padding: const EdgeInsets.symmetric(horizontal: 16), //30),
-            onPressed: () => onTap,
+            onPressed: onTap,
             style: NeumorphicStyle(
               color: PaymiColors.tertiary,
               shadowDarkColor: Colors.black.withOpacity(0.3),
