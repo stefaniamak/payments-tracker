@@ -6,10 +6,19 @@ class KitButton extends StatelessWidget {
     Key? key,
     required this.onTap,
     required this.label,
+    this.icon,
   }) : super(key: key);
+
+  const KitButton.add({
+    super.key,
+    required this.onTap,
+    required this.label,
+    this.icon = Icons.add,
+  });
 
   final VoidCallback onTap;
   final String label;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -30,11 +39,12 @@ class KitButton extends StatelessWidget {
             child: Center(
               child: Row(
                 children: [
-                  Icon(
-                    Icons.add,
-                    color: PaymiColors.white,
-                    size: 16, //18,
-                  ),
+                  if (icon != null)
+                    Icon(
+                      icon,
+                      color: PaymiColors.white,
+                      size: 16, //18,
+                    ),
                   const SizedBox(width: 4),
                   Text(
                     label,

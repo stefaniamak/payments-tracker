@@ -50,10 +50,11 @@ class ClientsPage extends HookWidget {
                         fontSize: 24,
                         fontWeight: FontWeight.w500),
                   ),
-                  KitButton(
+                  KitButton.add(
                     onTap: () {
                       AddClientBottomSheet.show(
-                          rootNavigatorKey.currentContext!);
+                        rootNavigatorKey.currentContext!,
+                      );
                     },
                     label: 'Add client',
                   ),
