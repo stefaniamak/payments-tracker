@@ -8,6 +8,7 @@ part 'app_user.g.dart';
 
 abstract class AppUser implements Built<AppUser, AppUserBuilder> {
   String? get email;
+  String? get name;
   String? get id;
 
   static CollectionReference get collection =>
