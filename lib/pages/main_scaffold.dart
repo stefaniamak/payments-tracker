@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:payments_tracker/constants/paymi_colors.dart';
-import 'package:payments_tracker/gen/assets.gen.dart';
 import 'package:payments_tracker/pages/hud/paymi_bottom_nav_bar.dart';
-import 'package:payments_tracker/pages/settings_page.dart';
+import 'package:payments_tracker/ui_kit/headers/kit_header.dart';
 
 class MainScaffold extends StatelessWidget {
   static const id = 'mainScaffold';
@@ -20,37 +18,7 @@ class MainScaffold extends StatelessWidget {
       floatingActionButton: const PaymiBottomNavBar(),
       body: Column(
         children: [
-          Container(
-            height: 70,
-            padding: EdgeInsets.only(
-              left: 8,
-              right: 8,
-              top: MediaQuery.of(context).padding.top,
-            ),
-            color: PaymiColors.primary,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                SizedBox(width: 40),
-                Row(
-                  children: [
-                    Assets.images.branding.logoTransparent.image(),
-                    // Text('Paymi'),
-                  ],
-                ),
-                InkWell(
-                  onTap: () => context.push('/${SettingsPage.id}'),
-                  child: SizedBox(
-                    width: 40,
-                    child: Icon(
-                      Icons.settings,
-                      color: PaymiColors.secondary,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const KitHeader(),
           Expanded(child: child),
         ],
       ),
