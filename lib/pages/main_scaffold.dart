@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:payments_tracker/constants/paymi_colors.dart';
+import 'package:payments_tracker/gen/assets.gen.dart';
 import 'package:payments_tracker/pages/hud/paymi_bottom_nav_bar.dart';
 import 'package:payments_tracker/pages/settings_page.dart';
 
@@ -17,20 +19,32 @@ class MainScaffold extends StatelessWidget {
       floatingActionButton: const PaymiBottomNavBar(),
       body: Column(
         children: [
-          SizedBox(height: MediaQuery.of(context).padding.top),
           Container(
-            height: 50,
-            padding: EdgeInsets.symmetric(horizontal: 8),
+            height: 70,
+            padding: EdgeInsets.only(
+              left: 8,
+              right: 8,
+              top: MediaQuery.of(context).padding.top,
+            ),
+            color: PaymiColors.primary,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SizedBox(width: 40),
-                Text('Paymi'),
+                Row(
+                  children: [
+                    Assets.images.branding.logoTransparent.image(),
+                    // Text('Paymi'),
+                  ],
+                ),
                 InkWell(
                   onTap: () => context.push('/${SettingsPage.id}'),
                   child: SizedBox(
                     width: 40,
-                    child: Icon(Icons.settings),
+                    child: Icon(
+                      Icons.settings,
+                      color: PaymiColors.secondary,
+                    ),
                   ),
                 ),
               ],
