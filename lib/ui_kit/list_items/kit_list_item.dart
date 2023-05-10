@@ -16,26 +16,26 @@ class KitListItem extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        height: 50,
-        margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        height: 65,
+        margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
         padding: EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
           color: PaymiColors.secondary,
           borderRadius: const BorderRadius.all(Radius.circular(16)),
         ),
         child: Center(
-          child: Row(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 Icons.person_pin_outlined,
                 color: PaymiColors.white,
+                size: 32,
               ),
-              const SizedBox(width: 8),
+              const SizedBox(height: 8),
               Text(
                 label,
-                style: TextStyle(
-                  color: PaymiColors.white,
-                ),
+                style: TextStyle(color: PaymiColors.white, fontSize: 18),
               ),
             ],
           ),

@@ -63,20 +63,26 @@ class ClientsPage extends HookWidget {
               ),
             ),
             Expanded(
-              child: ListView.builder(
-                itemBuilder: (context, i) {
-                  Client client = myList[i];
-                  return KitListItem(
-                    onTap: () {
-                      context.push(
-                        '/${ClientsPage.id}/${ContractsListPage.id}',
-                        extra: client,
-                      );
-                    },
-                    label: client.name!,
-                  );
-                },
-                itemCount: myList.length,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32),
+                child: GridView.builder(
+                  itemBuilder: (context, i) {
+                    Client client = myList[i];
+                    return KitListItem(
+                      onTap: () {
+                        context.push(
+                          '/${ClientsPage.id}/${ContractsListPage.id}',
+                          extra: client,
+                        );
+                      },
+                      label: client.name!,
+                    );
+                  },
+                  itemCount: myList.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                  ),
+                ),
               ),
             ),
           ],

@@ -23,11 +23,10 @@ class PaymiBottomNavBar extends StatelessWidget {
         ),
         child: Container(
           height: 50,
-          width: 70,
+          width: 90,
           padding: const EdgeInsets.all(4),
-          margin: const EdgeInsets.only(top: 4),
           decoration: BoxDecoration(
-            color: PaymiColors.primary.withOpacity(0.5),
+            color: PaymiColors.white.withOpacity(0.5),
             borderRadius: const BorderRadius.all(Radius.circular(16)),
           ),
           child: Row(
