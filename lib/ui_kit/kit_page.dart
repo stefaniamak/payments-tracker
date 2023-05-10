@@ -7,11 +7,13 @@ class KitPage extends StatelessWidget {
     required this.title,
     required this.body,
     this.titleTrailing,
+    this.titleColor,
   }) : super(key: key);
 
   final String title;
   final Widget? titleTrailing;
   final Widget body;
+  final Color? titleColor;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class KitPage extends StatelessWidget {
               Text(
                 title,
                 style: TextStyle(
-                    color: PaymiColors.secondary,
+                    color: titleColor ?? PaymiColors.secondary,
                     fontSize: 24,
                     fontWeight: FontWeight.w500),
               ),

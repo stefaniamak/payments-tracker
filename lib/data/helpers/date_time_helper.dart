@@ -25,4 +25,21 @@ class DateTimeHelper {
 
   static String getFormattedDate(DateTime dateTime) =>
       '${DateFormat.MMMMEEEEd('en').format(dateTime)} ${DateFormat.Hm('en').format(dateTime)}';
+
+  static String getFormattedTime(DateTime dateTime) {
+    var newDateTime = dateTime.add(const Duration(hours: 3));
+    return '${addZero(newDateTime.hour)}:${addZero(newDateTime.minute)}';
+  }
+
+  static String getFormattedDuration(double numb) {
+    return '${numb.toInt()}:${addZero(((numb - numb.toInt()) * 10).toInt())}';
+    return '${Duration(hours: numb.toInt(), minutes: (numb - numb.toInt() * 10).toInt())}';
+  }
+
+  static String getDifferenceDuration(
+      DateTime startDateTime, DateTime endDateTime) {
+    return '${endDateTime.difference(startDateTime)}';
+  }
+
+  static String addZero(int num) => num <= 9 ? '0$num' : num.toString();
 }
