@@ -8,6 +8,7 @@ import 'package:payments_tracker/pages/bottom_sheets/add_client_bottom_sheet.dar
 import 'package:payments_tracker/pages/contracts_list_page.dart';
 import 'package:payments_tracker/router/router.dart';
 import 'package:payments_tracker/ui_kit/buttons/kit_add_button.dart';
+import 'package:payments_tracker/ui_kit/list_items/kit_list_item.dart';
 
 import '../data/models/client.dart';
 
@@ -65,18 +66,14 @@ class ClientsPage extends HookWidget {
               child: ListView.builder(
                 itemBuilder: (context, i) {
                   Client client = myList[i];
-                  return InkWell(
+                  return KitListItem(
                     onTap: () {
                       context.push(
                         '/${ClientsPage.id}/${ContractsListPage.id}',
                         extra: client,
                       );
                     },
-                    child: Container(
-                      height: 50,
-                      color: Colors.grey,
-                      child: Text(client.name!),
-                    ),
+                    label: client.name!,
                   );
                 },
                 itemCount: myList.length,
