@@ -2,10 +2,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
+import 'package:payments_tracker/constants/paymi_colors.dart';
 import 'package:payments_tracker/data/hooks/auth_hooks.dart';
 import 'package:payments_tracker/pages/bottom_sheets/add_client_bottom_sheet.dart';
 import 'package:payments_tracker/pages/contracts_list_page.dart';
 import 'package:payments_tracker/router/router.dart';
+import 'package:payments_tracker/ui_kit/buttons/kit_add_button.dart';
 
 import '../data/models/client.dart';
 
@@ -36,14 +38,26 @@ class ClientsPage extends HookWidget {
 
         return Column(
           children: [
-            InkWell(
-              onTap: () {
-                AddClientBottomSheet.show(rootNavigatorKey.currentContext!);
-              },
-              child: Container(
-                height: 50,
-                color: Colors.red,
-                child: Center(child: Text('add client')),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    '*clients*',
+                    style: TextStyle(
+                        color: PaymiColors.secondary,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w500),
+                  ),
+                  KitButton(
+                    onTap: () {
+                      AddClientBottomSheet.show(
+                          rootNavigatorKey.currentContext!);
+                    },
+                    label: 'Add client',
+                  ),
+                ],
               ),
             ),
             Expanded(
