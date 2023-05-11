@@ -47,7 +47,10 @@ class ContractPage extends StatelessWidget {
 
           return Column(
             children: [
-              const SubPageHeader(label: 'contracts'),
+              SubPageHeader(
+                label: 'contracts',
+                textIconColor: PaymiColors.white,
+              ),
               Expanded(
                 child: KitPage(
                   title: contract.title!,
