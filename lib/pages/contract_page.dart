@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:payments_tracker/data/helpers/date_time_helper.dart';
+import 'package:payments_tracker/data/helpers/payments_helper.dart';
 import 'package:payments_tracker/data/models/contract.dart';
 import 'package:payments_tracker/data/models/lesson.dart';
 import 'package:payments_tracker/data/models/payment.dart';
@@ -55,12 +56,35 @@ class ContractPage extends StatelessWidget {
                 child: KitPage(
                   title: contract.title!,
                   titleColor: Colors.white,
-                  body: ListView.builder(
-                    itemBuilder: (context, i) {
-                      var transaction = transactions[i];
-                      return TextBubble(transaction: transaction);
-                    },
-                    itemCount: transactions.length,
+                  body: Expanded(
+                    child: Column(
+                      children: [
+                        Container(
+                          height: 100,
+                          child: Center(
+                            child: Text(
+                              '${PaymentsHelper.getRest(
+                                [...?contract.lessons],
+                                [...?contract.payments],
+                              )} €',
+                              style: TextStyle(
+                                color: PaymiColors.white,
+                                fontSize: 45,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: ListView.builder(
+                            itemBuilder: (context, i) {
+                              var transaction = transactions[i];
+                              return TextBubble(transaction: transaction);
+                            },
+                            itemCount: transactions.length,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   titleTrailing: Row(
                     children: [
