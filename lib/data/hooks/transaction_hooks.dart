@@ -155,7 +155,7 @@ AddPaymentState useAddPaymentState(Contract contract) {
                 'id':
                     '${contract.id}_${Timestamp.now().microsecondsSinceEpoch}',
                 'createdAt': Timestamp.now(),
-                'amountTextController': amountTextController.text,
+                'amount': int.parse(amountTextController.text),
                 'payDate': DateTimeHelper.getTimestampFromDateTime(payDateTime),
               }
             ],
@@ -176,7 +176,7 @@ AddPaymentState useAddPaymentState(Contract contract) {
         const SnackBar(content: Text('Failed to create payment.')),
       );
     }
-  }, [pickDateState, pickPayDayTimeState]);
+  }, [pickDateState, pickPayDayTimeState, amountTextController]);
 
   return AddPaymentState(
     amountTextController: amountTextController,
