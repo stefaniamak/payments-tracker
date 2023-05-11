@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
 import 'package:payments_tracker/data/hooks/picker_hooks.dart';
+import 'package:payments_tracker/data/models/lesson.dart';
 
 class DateTimeHelper {
   static DateTime getDateTimeFromStates(
@@ -33,7 +34,6 @@ class DateTimeHelper {
 
   static String getFormattedDurationString(double numb) {
     return '${numb.toInt()}:${addZero(((numb - numb.toInt()).abs() * 60).toInt())}';
-    return '${Duration(hours: numb.toInt(), minutes: (numb - numb.toInt() * 10).toInt())}';
   }
 
   static Duration getFormattedDuration(double numb) {
@@ -42,7 +42,7 @@ class DateTimeHelper {
         minutes: ((numb - numb.toInt()).abs() * 60).toInt());
   }
 
-  static String getExtraDuration(
+  static String getExtraDurationString(
       DateTime startDateTime, DateTime endDateTime, double lessonTime) {
     var difference = startDateTime
         .difference(endDateTime.subtract(getFormattedDuration(lessonTime)));
@@ -50,6 +50,21 @@ class DateTimeHelper {
       return ' + ${difference.abs().toString().split('.')[0]}';
     }
     return '';
+  }
+
+  static Duration getExtraDuration(Lesson l) {
+    var difference = l.startingTime!.difference(
+        l.endingTime!.subtract(getFormattedDuration(l.lessonHours!)));
+    if (difference.isNegative) {
+      return difference.abs();
+    }
+    return const Duration();
+  }
+
+  static double getExtraDurationInHours(Lesson l) {
+    print(
+        'DateTimeHelper.getExtraDuration(l).inMinutes: ${DateTimeHelper.getExtraDuration(l).inMinutes}');
+    return (DateTimeHelper.getExtraDuration(l).inMinutes) / 60 * 10;
   }
 
   static String addZero(int num) => num <= 9 ? '0$num' : num.toString();

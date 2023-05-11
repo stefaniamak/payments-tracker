@@ -190,7 +190,7 @@ class TextBubble extends StatelessWidget {
   }
 
   Widget buildLessonInfo(Lesson lesson) {
-    var extraDuration = DateTimeHelper.getExtraDuration(
+    var extraDuration = DateTimeHelper.getExtraDurationString(
         lesson.startingTime!, lesson.endingTime!, lesson.lessonHours!);
     return Column(
       children: [
