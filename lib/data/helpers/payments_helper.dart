@@ -6,13 +6,13 @@ class PaymentsHelper {
     double lessonCost = 0.0;
     double payedCost = 0.0;
 
-    lessons.forEach((l) {
+    for (var l in lessons) {
       lessonCost += l.hourlyRate! * l.lessonHours!;
-    });
+    }
 
-    payments.forEach((p) {
+    for (var p in payments) {
       payedCost += p.amount!;
-    });
+    }
 
     return lessonCost - payedCost;
   }
