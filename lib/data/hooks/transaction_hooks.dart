@@ -90,7 +90,7 @@ AddLessonState useAddLessonState(Contract contract) {
         const SnackBar(content: Text('Failed to create lesson.')),
       );
     }
-  }, []);
+  }, [pickDateState, pickStartingTimeState, pickEndingTimeState]);
 
   return AddLessonState(
     titleTextController: titleTextEditingController,
@@ -176,7 +176,7 @@ AddPaymentState useAddPaymentState(Contract contract) {
         const SnackBar(content: Text('Failed to create payment.')),
       );
     }
-  }, []);
+  }, [pickDateState, pickPayDayTimeState]);
 
   return AddPaymentState(
     amountTextController: amountTextController,

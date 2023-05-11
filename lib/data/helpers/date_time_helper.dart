@@ -6,13 +6,13 @@ class DateTimeHelper {
   static DateTime getDateTimeFromStates(
       PickDateState pickDateState, PickTimeState pickTimeState) {
     return DateTime.now().copyWith(
-      year: pickDateState.yearState.value,
+      year: int.tryParse(pickDateState.yearState.value),
       month: pickDateState.monthState.items
               .indexOf(pickDateState.monthState.value) +
           1,
-      day: pickDateState.dayState.value,
-      hour: pickTimeState.hourState.value,
-      minute: pickTimeState.minuteState.value,
+      day: int.tryParse(pickDateState.dayState.value),
+      hour: int.tryParse(pickTimeState.hourState.value),
+      minute: int.tryParse(pickTimeState.minuteState.value),
       millisecond: 0,
       microsecond: 0,
     );

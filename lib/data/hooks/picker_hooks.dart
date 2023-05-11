@@ -18,8 +18,9 @@ PickItemState usePickItemState(List<dynamic> list, [initialItem]) {
   final selectedItem$ = useState(initialItem ?? list.first);
 
   final selectItem = useCallback((pickedItem) {
+    print('updates item');
     selectedItem$.value = pickedItem;
-  }, []);
+  }, [selectedItem$.value]);
 
   return PickItemState(
     value: selectedItem$.value,
