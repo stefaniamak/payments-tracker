@@ -28,6 +28,8 @@ class AddLessonBottomSheet extends HookWidget {
       addState: addLessonState,
       insertProperties: [
         TextField(controller: addLessonState.titleTextController),
+        TextField(controller: addLessonState.lessonHoursTextController),
+        TextField(controller: addLessonState.hourlyRateTextController),
         Row(
           children: [
             DropDownButtonPicker(

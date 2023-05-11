@@ -69,9 +69,9 @@ class PickTimeState {
   });
 }
 
-PickTimeState usePickTimeState() {
-  final hourState = usePickItemState(
-      CalendarParameters.hours, CalendarParameters.hours[DateTime.now().hour]);
+PickTimeState usePickTimeState([int subtractHours = 0]) {
+  final hourState = usePickItemState(CalendarParameters.hours,
+      CalendarParameters.hours[DateTime.now().hour - subtractHours]);
 
   final minuteState =
       usePickItemState(CalendarParameters.minutes, DateTime.now().minute);
