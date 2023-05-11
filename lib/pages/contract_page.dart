@@ -163,6 +163,8 @@ class TextBubble extends StatelessWidget {
   }
 
   Widget buildLessonInfo(Lesson lesson) {
+    var extraDuration = DateTimeHelper.getExtraDuration(
+        lesson.startingTime!, lesson.endingTime!, lesson.lessonHours!);
     return Column(
       children: [
         const Text('Lesson hours'),
@@ -170,7 +172,13 @@ class TextBubble extends StatelessWidget {
             '${DateTimeHelper.getFormattedTime(lesson.startingTime!)} - ${DateTimeHelper.getFormattedTime(lesson.endingTime!)}'),
         const SizedBox(height: 2),
         const Text('Lesson duration'),
-        Text(DateTimeHelper.getFormattedDuration(lesson.lessonHours!))
+        Row(
+          children: [
+            Text(
+                DateTimeHelper.getFormattedDurationString(lesson.lessonHours!)),
+            Text(extraDuration, style: TextStyle(color: Colors.red)),
+          ],
+        )
       ],
     );
   }
