@@ -1,7 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:payments_tracker/constants/paymi_colors.dart';
 import 'package:payments_tracker/data/hooks/auth_hooks.dart';
+import 'package:payments_tracker/ui_kit/buttons/kit_add_button.dart';
+import 'package:payments_tracker/ui_kit/headers/kit_sub_header.dart';
+import 'package:payments_tracker/ui_kit/kit_page.dart';
 
 class SettingsPage extends HookWidget {
   static const id = 'settings';
@@ -13,19 +17,41 @@ class SettingsPage extends HookWidget {
     return Scaffold(
       body: Column(
         children: [
-          SizedBox(height: 100),
-          Text('settings page'),
-          Text('user email: ${user?.email}'),
-          InkWell(
-            onTap: () async {
-              // todo: logout user
-              await FirebaseAuth.instance.signOut();
-            },
-            child: Container(
-              color: Colors.red,
-              child: Text('logout'),
+          SubPageHeader(
+            label: 'home',
+            textIconColor: PaymiColors.black,
+          ),
+          Expanded(
+            child: KitPage(
+              title: '*settings*',
+              titleColor: PaymiColors.black,
+              body: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text('You are ${user?.email}.'),
+                  const Spacer(),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      bottom: MediaQuery.of(context).padding.bottom + 16,
+                      top: 16,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        KitButton(
+                          onTap: () async {
+                            await FirebaseAuth.instance.signOut();
+                          },
+                          label: 'logout',
+                          icon: Icons.logout_rounded,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          )
+          ),
         ],
       ),
     );
