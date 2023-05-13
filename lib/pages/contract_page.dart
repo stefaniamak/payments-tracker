@@ -66,7 +66,7 @@ class ContractPage extends StatelessWidget {
                               '${PaymentsHelper.getRest(
                                 [...?contract.lessons],
                                 [...?contract.payments],
-                              )} €',
+                              ).toStringAsFixed(2)} €',
                               style: TextStyle(
                                 color: PaymiColors.white,
                                 fontSize: 45,
