@@ -4,13 +4,13 @@ import 'package:payments_tracker/constants/paymi_colors.dart';
 class KitPage extends StatelessWidget {
   const KitPage({
     Key? key,
-    required this.title,
+    this.title,
     required this.body,
     this.titleTrailing,
     this.titleColor,
   }) : super(key: key);
 
-  final String title;
+  final String? title;
   final Widget? titleTrailing;
   final Widget body;
   final Color? titleColor;
@@ -24,13 +24,14 @@ class KitPage extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                title,
-                style: TextStyle(
-                    color: titleColor ?? PaymiColors.secondary,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w500),
-              ),
+              if (title != null)
+                Text(
+                  title!,
+                  style: TextStyle(
+                      color: titleColor ?? PaymiColors.secondary,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w500),
+                ),
               if (titleTrailing != null) titleTrailing!
             ],
           ),

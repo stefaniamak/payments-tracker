@@ -6,11 +6,13 @@ class KitTextField extends StatelessWidget {
     required this.textEditingController,
     required this.label,
     this.hintText,
+    this.hideField = false,
   });
 
   final TextEditingController textEditingController;
   final String? hintText;
   final String label;
+  final bool hideField;
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +23,9 @@ class KitTextField extends StatelessWidget {
         label: Text(label),
         hintStyle: const TextStyle(fontSize: 14),
       ),
+      obscureText: hideField,
+      enableSuggestions: !hideField,
+      autocorrect: !hideField,
       style: const TextStyle(fontSize: 14),
     );
   }

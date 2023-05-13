@@ -8,9 +8,11 @@ class KitHeader extends StatelessWidget {
   const KitHeader({
     super.key,
     this.custom,
+    this.hasSettingsButton = true,
   });
 
   final Widget? custom;
+  final bool hasSettingsButton;
 
   @override
   Widget build(BuildContext context) {
@@ -29,23 +31,25 @@ class KitHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        SizedBox(width: 40),
+        const SizedBox(width: 40),
         Row(
           children: [
             Assets.images.branding.logoTransparent.image(),
             // Text('Paymi'),
           ],
         ),
-        InkWell(
-          onTap: () => context.push('/${SettingsPage.id}'),
-          child: SizedBox(
-            width: 40,
-            child: Icon(
-              Icons.settings,
-              color: PaymiColors.secondary,
+        if (hasSettingsButton)
+          InkWell(
+            onTap: () => context.push('/${SettingsPage.id}'),
+            child: SizedBox(
+              width: 40,
+              child: Icon(
+                Icons.settings,
+                color: PaymiColors.secondary,
+              ),
             ),
           ),
-        ),
+        if (!hasSettingsButton) const SizedBox(width: 40),
       ],
     );
   }
