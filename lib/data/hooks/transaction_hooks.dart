@@ -65,8 +65,8 @@ AddLessonState useAddLessonState(Contract contract) {
               {
                 'id':
                     '${contract.id}_${Timestamp.now().microsecondsSinceEpoch}',
-                'lessonHours': int.parse(lessonHoursTextController.text),
-                'hourlyRate': int.parse(hourlyRateTextController.text),
+                'lessonHours': double.parse(lessonHoursTextController.text),
+                'hourlyRate': double.parse(hourlyRateTextController.text),
                 'title': titleTextEditingController.text,
                 'createdAt': Timestamp.now(),
                 'startingTime':
