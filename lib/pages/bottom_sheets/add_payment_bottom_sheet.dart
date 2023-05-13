@@ -4,6 +4,7 @@ import 'package:payments_tracker/data/hooks/transaction_hooks.dart';
 import 'package:payments_tracker/data/models/contract.dart';
 import 'package:payments_tracker/ui_kit/bottom_sheets/add_bottom_sheet.dart';
 import 'package:payments_tracker/ui_kit/bottom_sheets/bottom_sheet_base.dart';
+import 'package:payments_tracker/ui_kit/inputs/kit_text_field.dart';
 import 'package:payments_tracker/ui_kit/pickers/drop_down_button_picker.dart';
 
 class AddPaymentBottomSheet extends HookWidget {
@@ -27,7 +28,11 @@ class AddPaymentBottomSheet extends HookWidget {
       objectName: 'Payment',
       addState: addPaymentState,
       insertProperties: [
-        TextField(controller: addPaymentState.amountTextController),
+        KitTextField(
+          textEditingController: addPaymentState.amountTextController,
+          label: 'Amount (in EUROS)',
+          hintText: 'e.g. \'20\'',
+        ),
         Row(
           children: [
             DropDownButtonPicker(
@@ -52,7 +57,7 @@ class AddPaymentBottomSheet extends HookWidget {
           ],
         ),
       ],
-      sheetHeight: 350,
+      sheetHeight: 270,
     );
   }
 }
