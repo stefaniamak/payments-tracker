@@ -114,7 +114,6 @@ class ContractsListPage extends HookWidget {
                         decoration: BoxDecoration(
                           color: PaymiColors.secondary,
                           borderRadius: const BorderRadius.only(
-                            // bottomLeft: Radius.circular(16),
                             topRight: Radius.circular(16),
                             bottomRight: Radius.circular(16),
                           ),

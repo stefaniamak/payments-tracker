@@ -179,11 +179,6 @@ class TextBubble extends StatelessWidget {
               ),
             ],
           ),
-          // if (transaction is Lesson)
-          //   Icon(
-          //     Icons.edit,
-          //     color: PaymiColors.white,
-          //   ),
         ],
       ),
     );
