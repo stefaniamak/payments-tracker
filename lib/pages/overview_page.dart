@@ -7,7 +7,14 @@ class OverviewPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      child: Text('overview page'),
+      child: Center(
+          child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text('overview page'),
+          Text('comming soon :('),
+        ],
+      )),
     );
   }
 }
