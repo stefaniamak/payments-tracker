@@ -36,10 +36,10 @@ AddLessonState useAddLessonState(Contract contract) {
   final isLoading$ = useState(false);
   final canAdd$ = useState(false);
   final titleTextEditingController = useTextEditingController();
-  final lessonHoursTextController = useTextEditingController();
-  final hourlyRateTextController = useTextEditingController();
+  final lessonHoursTextController = useTextEditingController(text: '2');
+  final hourlyRateTextController = useTextEditingController(text: '10');
   final pickDateState = usePickDateState();
-  final pickStartingTimeState = usePickTimeState();
+  final pickStartingTimeState = usePickTimeState(2);
   final pickEndingTimeState = usePickTimeState();
 
   useMemoized(() => titleTextEditingController.addListener(
@@ -65,7 +65,9 @@ AddLessonState useAddLessonState(Contract contract) {
               {
                 'id':
                     '${contract.id}_${Timestamp.now().microsecondsSinceEpoch}',
-                'lessonHours': 2,
+                'lessonHours': double.parse(lessonHoursTextController.text),
+                'hourlyRate': double.parse(hourlyRateTextController.text),
+                'title': titleTextEditingController.text,
                 'createdAt': Timestamp.now(),
                 'startingTime':
                     DateTimeHelper.getTimestampFromDateTime(startingTime),
@@ -90,7 +92,12 @@ AddLessonState useAddLessonState(Contract contract) {
         const SnackBar(content: Text('Failed to create lesson.')),
       );
     }
-  }, []);
+  }, [
+    pickDateState,
+    pickStartingTimeState,
+    pickEndingTimeState,
+    titleTextEditingController
+  ]);
 
   return AddLessonState(
     titleTextController: titleTextEditingController,
@@ -155,7 +162,7 @@ AddPaymentState useAddPaymentState(Contract contract) {
                 'id':
                     '${contract.id}_${Timestamp.now().microsecondsSinceEpoch}',
                 'createdAt': Timestamp.now(),
-                'amountTextController': amountTextController.text,
+                'amount': int.parse(amountTextController.text),
                 'payDate': DateTimeHelper.getTimestampFromDateTime(payDateTime),
               }
             ],
@@ -176,7 +183,7 @@ AddPaymentState useAddPaymentState(Contract contract) {
         const SnackBar(content: Text('Failed to create payment.')),
       );
     }
-  }, []);
+  }, [pickDateState, pickPayDayTimeState, amountTextController]);
 
   return AddPaymentState(
     amountTextController: amountTextController,

@@ -6,6 +6,9 @@ import 'package:payments_tracker/data/hooks/auth_hooks.dart';
 import 'package:payments_tracker/pages/bottom_sheets/add_client_bottom_sheet.dart';
 import 'package:payments_tracker/pages/contracts_list_page.dart';
 import 'package:payments_tracker/router/router.dart';
+import 'package:payments_tracker/ui_kit/buttons/kit_add_button.dart';
+import 'package:payments_tracker/ui_kit/kit_page.dart';
+import 'package:payments_tracker/ui_kit/list_items/kit_list_item.dart';
 
 import '../data/models/client.dart';
 
@@ -34,40 +37,34 @@ class ClientsPage extends HookWidget {
           myList.addAll(snap.data!.docs.map((d) => Client.fromJson(d.data())!));
         }
 
-        return Column(
-          children: [
-            InkWell(
-              onTap: () {
-                AddClientBottomSheet.show(rootNavigatorKey.currentContext!);
-              },
-              child: Container(
-                height: 50,
-                color: Colors.red,
-                child: Center(child: Text('add client')),
-              ),
-            ),
-            Expanded(
-              child: ListView.builder(
-                itemBuilder: (context, i) {
-                  Client client = myList[i];
-                  return InkWell(
-                    onTap: () {
-                      context.push(
-                        '/${ClientsPage.id}/${ContractsListPage.id}',
-                        extra: client,
-                      );
-                    },
-                    child: Container(
-                      height: 50,
-                      color: Colors.grey,
-                      child: Text(client.name!),
-                    ),
+        return KitPage(
+          title: '*clients*',
+          titleTrailing: KitButton.add(
+            onTap: () {
+              AddClientBottomSheet.show(
+                rootNavigatorKey.currentContext!,
+              );
+            },
+            label: 'Add client',
+          ),
+          body: GridView.builder(
+            itemBuilder: (context, i) {
+              Client client = myList[i];
+              return KitListItem(
+                onTap: () {
+                  context.push(
+                    '/${ClientsPage.id}/${ContractsListPage.id}',
+                    extra: client,
                   );
                 },
-                itemCount: myList.length,
-              ),
+                label: client.name!,
+              );
+            },
+            itemCount: myList.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
             ),
-          ],
+          ),
         );
       },
     );

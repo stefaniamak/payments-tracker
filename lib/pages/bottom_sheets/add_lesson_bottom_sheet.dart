@@ -4,6 +4,7 @@ import 'package:payments_tracker/data/hooks/transaction_hooks.dart';
 import 'package:payments_tracker/data/models/contract.dart';
 import 'package:payments_tracker/ui_kit/bottom_sheets/add_bottom_sheet.dart';
 import 'package:payments_tracker/ui_kit/bottom_sheets/bottom_sheet_base.dart';
+import 'package:payments_tracker/ui_kit/inputs/kit_text_field.dart';
 import 'package:payments_tracker/ui_kit/pickers/drop_down_button_picker.dart';
 
 class AddLessonBottomSheet extends HookWidget {
@@ -27,7 +28,21 @@ class AddLessonBottomSheet extends HookWidget {
       objectName: 'Lesson',
       addState: addLessonState,
       insertProperties: [
-        TextField(controller: addLessonState.titleTextController),
+        KitTextField(
+          textEditingController: addLessonState.titleTextController,
+          label: 'title',
+          hintText: 'e.g. \'Studied FOR loops.\'',
+        ),
+        KitTextField(
+          textEditingController: addLessonState.lessonHoursTextController,
+          label: 'planned lesson duration (in HOURS)',
+          hintText: 'e.g. \'2\'',
+        ),
+        KitTextField(
+          textEditingController: addLessonState.hourlyRateTextController,
+          label: 'hourly rate (in EUROS)',
+          hintText: 'e.g. \'10\'',
+        ),
         Row(
           children: [
             DropDownButtonPicker(
@@ -43,23 +58,29 @@ class AddLessonBottomSheet extends HookWidget {
         ),
         Row(
           children: [
+            Text('started:'),
+            SizedBox(width: 4),
             DropDownButtonPicker(
               pickItemState: addLessonState.pickStartingTimeState.hourState,
             ),
+            Text(' : '),
             DropDownButtonPicker(
               pickItemState: addLessonState.pickStartingTimeState.minuteState,
             ),
             SizedBox(width: 24),
+            Text('finished:'),
+            SizedBox(width: 4),
             DropDownButtonPicker(
               pickItemState: addLessonState.pickEndingTimeState.hourState,
             ),
+            Text(' : '),
             DropDownButtonPicker(
               pickItemState: addLessonState.pickEndingTimeState.minuteState,
             ),
           ],
         ),
       ],
-      sheetHeight: 350,
+      sheetHeight: 380,
     );
   }
 }

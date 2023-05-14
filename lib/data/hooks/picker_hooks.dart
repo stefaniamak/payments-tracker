@@ -18,8 +18,9 @@ PickItemState usePickItemState(List<dynamic> list, [initialItem]) {
   final selectedItem$ = useState(initialItem ?? list.first);
 
   final selectItem = useCallback((pickedItem) {
+    print('updates item');
     selectedItem$.value = pickedItem;
-  }, []);
+  }, [selectedItem$.value]);
 
   return PickItemState(
     value: selectedItem$.value,
@@ -68,9 +69,9 @@ class PickTimeState {
   });
 }
 
-PickTimeState usePickTimeState() {
-  final hourState = usePickItemState(
-      CalendarParameters.hours, CalendarParameters.hours[DateTime.now().hour]);
+PickTimeState usePickTimeState([int subtractHours = 0]) {
+  final hourState = usePickItemState(CalendarParameters.hours,
+      CalendarParameters.hours[DateTime.now().hour - subtractHours]);
 
   final minuteState =
       usePickItemState(CalendarParameters.minutes, DateTime.now().minute);
