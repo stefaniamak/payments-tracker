@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-class OverviewPage extends StatelessWidget {
-  static const String id = '/overview';
-  const OverviewPage({Key? key}) : super(key: key);
+class StatisticsPage extends StatelessWidget {
+  static const String id = '/statistics';
+  const StatisticsPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +11,7 @@ class OverviewPage extends StatelessWidget {
           child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('overview page'),
+          Text('staticstics page'),
           Text('comming soon :('),
         ],
       )),

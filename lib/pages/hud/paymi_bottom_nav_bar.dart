@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:payments_tracker/constants/paymi_colors.dart';
 import 'package:payments_tracker/pages/clients_page.dart';
-import 'package:payments_tracker/pages/overview_page.dart';
+import 'package:payments_tracker/pages/statistics_page.dart';
 
 class PaymiBottomNavBar extends StatelessWidget {
   const PaymiBottomNavBar({
@@ -37,7 +37,7 @@ class PaymiBottomNavBar extends StatelessWidget {
                 child: Icon(Icons.accessibility),
               ),
               InkWell(
-                onTap: () => context.go(OverviewPage.id),
+                onTap: () => context.go(StatisticsPage.id),
                 child: Icon(Icons.insert_chart_outlined),
               ),
             ],

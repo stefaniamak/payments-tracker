@@ -7,8 +7,8 @@ import 'package:payments_tracker/pages/contract_page.dart';
 import 'package:payments_tracker/pages/contracts_list_page.dart';
 import 'package:payments_tracker/pages/login_page.dart';
 import 'package:payments_tracker/pages/main_scaffold.dart';
-import 'package:payments_tracker/pages/overview_page.dart';
 import 'package:payments_tracker/pages/settings_page.dart';
+import 'package:payments_tracker/pages/statistics_page.dart';
 import 'package:provider/provider.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -56,11 +56,11 @@ GoRouter createRouter() {
             ],
           ),
           GoRoute(
-            path: OverviewPage.id,
+            path: StatisticsPage.id,
             pageBuilder: (context, state) {
               return MaterialPage(
                 key: state.pageKey,
-                child: const OverviewPage(),
+                child: const StatisticsPage(),
               );
             },
           ),
