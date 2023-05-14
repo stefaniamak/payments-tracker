@@ -10,8 +10,8 @@ class PaymentsHelper {
 
     for (var l in lessons) {
       lessonCost +=
-          (l.hourlyRate! + DateTimeHelper.getExtraDurationInHours(l)) *
-              l.lessonHours!;
+          (l.lessonHours! + DateTimeHelper.getExtraDurationInHours(l)) *
+              l.hourlyRate!;
     }
 
     for (var p in payments) {

@@ -61,11 +61,8 @@ class DateTimeHelper {
     return const Duration();
   }
 
-  static double getExtraDurationInHours(Lesson l) {
-    print(
-        'DateTimeHelper.getExtraDuration(l).inMinutes: ${DateTimeHelper.getExtraDuration(l).inMinutes}');
-    return (DateTimeHelper.getExtraDuration(l).inMinutes) / 60 * 10;
-  }
+  static double getExtraDurationInHours(Lesson l) =>
+      (DateTimeHelper.getExtraDuration(l).inMinutes) / 60;
 
   static String addZero(int num) => num <= 9 ? '0$num' : num.toString();
 }
