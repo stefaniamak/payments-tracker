@@ -26,9 +26,12 @@ class SettingsPage extends HookWidget {
               title: '*settings*',
               titleColor: PaymiColors.black,
               body: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  const SizedBox(height: 8),
                   Text('You are ${user?.email}.'),
+                  const SizedBox(height: 8),
+                  const Text('Designed and developed by Stefania Mak.'),
                   const Spacer(),
                   Padding(
                     padding: EdgeInsets.only(
