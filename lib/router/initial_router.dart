@@ -15,7 +15,6 @@ class InitialRouter extends HookWidget {
     final User? useAuthUser = useAppAuthUser();
 
     useEffect(() {
-      // todo: check authentication?
       if (useAuthUser == null) {
         router.go('/${LoginPage.id}');
       } else {
